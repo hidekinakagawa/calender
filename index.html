@@ -124,9 +124,9 @@ h1{font-size:17px;font-weight:600;color:#1d1d1f;margin-bottom:14px}
 
   <!-- 月タブ（共通） -->
   <div class="month-tabs">
-    <button class="month-tab active" onclick="showMonth(0)">11月</button>
-    <button class="month-tab" onclick="showMonth(1)">12月</button>
-    <button class="month-tab" onclick="showMonth(2)">1月</button>
+    <button class="month-tab active" onclick="showMonth(0)">12月</button>
+    <button class="month-tab" onclick="showMonth(1)">1月</button>
+    <button class="month-tab" onclick="showMonth(2)">2月</button>
   </div>
 
   <!-- カレンダービュー -->
@@ -171,13 +171,13 @@ h1{font-size:17px;font-weight:600;color:#1d1d1f;margin-bottom:14px}
 <script>
 const DOW=["日","月","火","水","木","金","土"];
 const MONTHS=[
-  {name:"2026年11月",start:0,days:30,holidays:[3,23]},
   {name:"2026年12月",start:2,days:31,holidays:[]},
-  {name:"2027年1月",start:5,days:31,holidays:[1,11]}
+  {name:"2027年1月",start:5,days:31,holidays:[1,11]},
+  {name:"2027年2月",start:1,days:28,holidays:[11,23]}
 ];
-const MONTH_NUMS=[11,12,1];
+const MONTH_NUMS=[12,1,2];
 const _today=new Date();
-const TODAY_MI=(_today.getFullYear()-2026)*12+_today.getMonth()-10; // 11月=0, 12月=1, 1月=2
+const TODAY_MI=(_today.getFullYear()-2026)*12+_today.getMonth()-11; // 12月=0, 1月=1, 2月=2
 const TODAY_D=_today.getDate();
 const DOT={
   "ev-jichi":"dot-jichi",
@@ -191,259 +191,6 @@ const DOT={
 // url=詳細リンク / src=リンク無しの場合の情報源名
 const EVENTS={
   "0-1":[
-    {t:"浮御堂ご本尊 阿弥陀如来像特別公開 開幕（〜11/10）",c:"ev-blue",cat:"文化・観光",date:"11月1日〜10日",loc:"浮御堂（大津市本堅田1丁目16-18）",note:"料金300円。問合：077-572-0455",url:"https://otsu.or.jp/event/events165"},
-    {t:"日吉大社 西本宮神輿 特別装備展示 開幕（〜11/30）",c:"ev-blue",cat:"文化・観光",date:"11月1日〜30日",loc:"日吉大社（大津市坂本5丁目1-1）",note:"入苑協賛料：大人300円・子供150円。問合：077-578-0009",url:"https://otsu.or.jp/event/events165"},
-    {t:"西教寺 イクサガミ巨大像 開催中（〜12/31）",c:"ev-blue",cat:"文化・観光",date:"2月25日〜12月31日",loc:"西教寺",url:"https://otsu.or.jp/event"},
-    {t:"京阪大津線ナゾ巡り 開催中（〜2027/3/31）",c:"ev-blue",cat:"文化・観光",date:"6月27日〜2027年3月31日",loc:"京阪大津線沿線",url:"https://otsu-event.site/"},
-    {t:"三井寺 豊臣兄弟展 開催中（〜12/20）",c:"ev-blue",cat:"文化・観光",date:"9月1日〜12月20日",loc:"三井寺",url:"https://otsu-event.site/"},
-    {t:"ミシガン謎解き 開催中（〜12/13）",c:"ev-blue",cat:"文化・観光",date:"10月2日〜12月13日",loc:"ミシガン",url:"https://otsu-event.site/"},
-    {t:"KEIBUN 開催中（〜12/15）",c:"ev-blue",cat:"文化・観光",date:"9月1日〜12月15日",loc:"大津市内",url:"https://otsu-event.site/"},
-    {t:"石山寺と紫式部展 開催中（〜11/30）",c:"ev-blue",cat:"文化・観光",date:"9月1日〜11月30日",loc:"石山寺",url:"https://otsu-event.site/"},
-    {t:"大津市歴史博物館 第101回企画展 開催中（〜11/23）",c:"ev-blue",cat:"文化・観光",date:"10月10日〜11月23日",loc:"大津市歴史博物館",url:"https://otsu-event.site/"},
-    {t:"埋蔵文化財 展 開催中（〜11/20）",c:"ev-blue",cat:"文化・観光",date:"9月1日〜11月20日",url:"https://otsu-event.site/"},
-    {t:"比叡のもみじ 開催中（〜11/23）",c:"ev-blue",cat:"文化・観光",date:"10月31日〜11月23日",loc:"比叡山",url:"https://otsu-event.site/"},
-    {t:"日吉大社 もみじ祭 開幕（〜11/30）",c:"ev-blue",cat:"文化・観光",date:"11月1日〜11月30日",loc:"日吉大社",url:"https://otsu-event.site/"},
-    {t:"西教寺 紅葉 開幕（〜12/10）",c:"ev-blue",cat:"文化・観光",date:"11月1日〜12月10日",loc:"西教寺",url:"https://otsu-event.site/"},
-    {t:"秋のローズフェスタ 開催中（〜11/23）",c:"ev-blue",cat:"文化・観光",date:"10月24日〜11月23日",url:"https://otsu-event.site/"},
-    {t:"いも福亭 開幕（〜12/29）",c:"ev-coral",cat:"ブランチ大津京",date:"11月1日〜12月29日",loc:"ブランチ大津京",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
-    {t:"保育のしごとマッチングフェスタ",c:"ev-coral",cat:"ブランチ大津京",date:"11月1日（日）",loc:"ブランチ大津京",note:"※サイトは「11/1(土)」表記だが11/1は日曜。要確認",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
-    {t:"比叡の秋めぐり 開催中（〜12/7）",c:"ev-blue",cat:"文化・観光",date:"10月10日〜12月7日",loc:"比叡山延暦寺（横川駐車場特設会場ほか）",url:"https://otsu.or.jp/event"},
-    {t:"横川中堂内陣拝観 開催中（〜11/23）",c:"ev-blue",cat:"文化・観光",date:"10月31日〜11月23日",loc:"比叡山延暦寺 横川中堂",url:"https://otsu-event.site/"},
-    {t:"ロージーちゃんを探せ！ 開催中（〜11/23）",c:"ev-otsukan",cat:"びわ湖大津館",date:"10月24日〜11月23日",loc:"びわ湖大津館 イングリッシュガーデン",time:"9:00〜16:30",url:"https://www.biwako-otsukan.jp/event_detail.php?no=232"},
-    {t:"滋賀ご当地キャラ印めぐり 開催中（〜2027/3/31）",c:"ev-blue",cat:"文化・観光",date:"10月4日〜2027年3月31日",loc:"大津駅観光案内所ほか",url:"https://otsu.or.jp/event"},
-    {t:"物語さんぽクイズラリー 開催中（〜12/20）",c:"ev-blue",cat:"文化・観光",date:"10月1日〜12月20日",loc:"京阪電車大津線沿線",url:"https://otsu-event.site/"},
-    {t:"びわ湖疏水船 運航 開催中（〜12/6）",c:"ev-blue",cat:"文化・観光",date:"10月2日〜12月6日",loc:"琵琶湖疏水（三井寺町）",url:"https://otsu-event.site/"},
-    {t:"日吉大社 もみじまつり・ライトアップ 開幕（〜12/6）",c:"ev-blue",cat:"文化・観光",date:"11月1日〜12月6日",loc:"日吉大社",time:"参拝9:00〜16:00",url:"https://otsu.or.jp/event"},
-    {t:"埋蔵文化財センター ロビー展示「馬駆ける近江」 開催中（〜2027/2/10）",c:"ev-blue",cat:"文化・観光",date:"7月24日〜2027年2月10日",loc:"滋賀県埋蔵文化財センター",url:"https://otsu-event.site/"},
-    {t:"京阪電車ナゾ巡り 第6弾 開催中（〜2027/3/31）",c:"ev-blue",cat:"文化・観光",date:"6月27日〜2027年3月31日",loc:"京阪大津線沿線",url:"https://otsu-event.site/"},
-    {t:"こどもワークショップ あそびにっく【11月】",c:"ev-coral",cat:"ブランチ大津京",date:"11月1日・28日",time:"11:00〜15:00",loc:"ブランチ大津京 2階ニトリ横",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
-    {t:"ふしぎ散策 〜pook 不思議をめぐるデジタルアート展〜 開催中（〜12/20）",c:"ev-coral",cat:"ブランチ大津京",date:"10月28日〜12月20日",loc:"ブランチ大津京 カプリチョーザ前特設会場",note:"pookによる体験型デジタルアート（7作品）。子どもから大人まで",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=8243"},
-  ],
-  "0-2":[
-    {t:"第53回ふれあい文化祭 作品展（〜11/16）楽らく保育園・志賀幼稚園園児作品／油絵とパラパラマンガ",c:"ev-amber",cat:"地域・まちづくり",date:"11月2日〜16日",loc:"滋賀コミュニティセンター Bunkyouギャラリー",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"わくわくひろば（2・3歳児）マイバッグを作ろう＆自然物で遊ぼう",c:"ev-yochien",cat:"志賀幼稚園",date:"11月2日（月）",time:"9:30〜11:00",loc:"志賀幼稚園",note:"2・3歳児親子通園事業。持ち物：上靴・水筒・タオル・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"}
-  ],
-  "0-3":[
-    {t:"第53回ふれあい文化祭 芸能発表",c:"ev-amber",cat:"地域・まちづくり",date:"11月3日（火・祝）",time:"11時〜16時",loc:"ブランチ大津京 さんかく広場・コミュニティエリア",note:"雨天中止。詳しくは10月配布の「ふれあい文化祭」チラシをご覧ください",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"献血バス",c:"ev-amber",cat:"地域・まちづくり",date:"11月3日（火・祝）",time:"10:00〜11:30 / 13:00〜16:00",loc:"ブランチ大津京 A駐車場付近",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=7573"},
-    {t:"白洲正子クルーズ",c:"ev-blue",cat:"文化・観光",date:"11月3日（火）",url:"https://otsu.or.jp/event"}
-  ],
-  "0-4":[
-    {t:"おしゃべりコーナーふらっと／離乳食教室（4〜6ヶ月）",c:"ev-green",cat:"子育て・健康",date:"11月4日（水）",note:"詳細・時間はゆめっこ11月号をご確認ください。要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
-  ],
-  "0-5":[
-    {t:"ぷちゆめそだち 開幕（〜12/10）",c:"ev-green",cat:"子育て・健康",date:"11月5日〜12月10日",loc:"大津市子育てひろばゆめっこ",note:"申込10/15〜22",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
-  ],
-  "0-6":[
-    {t:"子育て相談「食事について」",c:"ev-green",cat:"子育て・健康",date:"11月6日（金）",note:"要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"みんなの伝言板 声ヨガ体操で楽しく口腔ケア",c:"ev-green",cat:"子育て・健康",date:"11月6日（金）",loc:"旧大津公会堂",url:"https://otsu-event.site/"}
-  ],
-  "0-7":[
-    {t:"♻ 資源ごみ回収日",c:"ev-jichi",cat:"自治会回覧",date:"11月7日（土）",time:"9時までにごみ集積所へ",loc:"ごみ集積所（柳川北自治会）",note:"ゴミ集積所まで運べない場合は、8:30までに家の前に出しておいてください。役員が車で回収に回ります。【対象】雑誌・雑がみ・新聞・段ボール・アルミ缶・古布",url:"https://drive.google.com/file/d/1CpGC3o1Y9FWvOr4UaI2MciNqpGqdcV8Q/view?usp=drive_link"},
-    {t:"第29回いきいき子育てフォーラム「親子であそんで学ぼう」",c:"ev-green",cat:"子育て・健康",date:"11月7日（土）",time:"10時15分〜11時30分",loc:"総合保健センター 乳幼児健診室（明日都浜大津3階）",target:"就学前の子どもとその保護者",cap:"25組程度",stuff:"フェイスタオル1枚",note:"講師：和田のりあき氏（マジックパパ代表）。要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"西教寺 客殿 内部初公開 開幕（〜12/6）",c:"ev-blue",cat:"文化・観光",date:"11月7日〜12月6日",loc:"西教寺",url:"https://otsu.or.jp/event"},
-    {t:"京阪大津線感謝祭",c:"ev-blue",cat:"文化・観光",date:"11月7日（土）",url:"https://otsu-event.site/"},
-    {t:"おとの三井寺（1日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"11月7日・8日",time:"14:00",loc:"三井寺",url:"https://otsu.or.jp/event"},
-    {t:"びわこのほとりの発表会＆マルシェ（1日目/2日間）",c:"ev-coral",cat:"ブランチ大津京",date:"11月7日・8日",loc:"ブランチ大津京",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
-    {t:"親子リトミック おひさまクラブ",c:"ev-purple",cat:"リズム・習い事",date:"11月7日（土）",time:"10:30〜11:15",loc:"滋賀コミュニティセンター 1F和室",target:"1〜6歳",note:"初回無料／2回目以降1,000円/お子様1人。申込：北川和美 090-7365-5113",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"三井寺 秋季特別公開2026（国宝 金堂） 開幕（〜12/6）",c:"ev-blue",cat:"文化・観光",date:"11月7日〜12月6日",loc:"三井寺",url:"https://otsu-event.site/"},
-    {t:"西教寺 幻の坂本菊 菊御膳（1日限定50膳・予約制） 開幕（〜12/6）",c:"ev-blue",cat:"文化・観光",date:"11月7日〜12月6日",loc:"西教寺",url:"https://otsu-event.site/"},
-    {t:"純美禮祭（すみれさい）",c:"ev-blue",cat:"文化・観光",date:"11月7日（土）",loc:"滋賀短期大学（竜が丘）",note:"ゲスト：ハジ→さん",url:"https://otsu-event.site/"},
-    {t:"秋のガーデン音楽会（1日目/2日間）",c:"ev-otsukan",cat:"びわ湖大津館",date:"11月7日・8日",time:"11:00〜／13:00〜（各回30分）",loc:"びわ湖大津館",url:"https://www.biwako-otsukan.jp/event_detail.php?no=253"}
-  ],
-  "0-8":[
-    {t:"おとの三井寺（2日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"11月7日・8日",time:"14:00",loc:"三井寺",url:"https://otsu.or.jp/event"},
-    {t:"びわこのほとりの発表会＆マルシェ（2日目/2日間）",c:"ev-coral",cat:"ブランチ大津京",date:"11月7日・8日",loc:"ブランチ大津京",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
-    {t:"秋のガーデン音楽会（2日目/2日間）",c:"ev-otsukan",cat:"びわ湖大津館",date:"11月7日・8日",time:"11:00〜／13:00〜（各回30分）",loc:"びわ湖大津館",url:"https://www.biwako-otsukan.jp/event_detail.php?no=253"},
-    {t:"第3回 こども習いごとフェスタ in 大津",c:"ev-green",cat:"子育て・健康",date:"11月8日（日）",loc:"街びと劇場（JR大津駅前・大津駅前公園周辺）",url:"https://otsu.or.jp/event"},
-    {t:"第19回 水辺の匠",c:"ev-amber",cat:"地域・まちづくり",date:"11月8日（日）",loc:"ウォーターステーション琵琶・アクア琵琶",url:"https://otsu-event.site/events/01M5Z8DBBQJHWEJYKWH8S08NFZ"},
-    {t:"坂本城跡国史跡指定記念茶会",c:"ev-blue",cat:"文化・観光",date:"11月8日（日）",loc:"西教寺内 禅明坊",url:"https://otsu-event.site/events/01M347QA3FY9C93Y7H41CHMYEZ"},
-    {t:"山歩き 秋の「如意古道」を行く",c:"ev-blue",cat:"文化・観光",date:"11月8日（日）",loc:"三井寺総門（疏水側）集合",url:"https://otsu-event.site/events/01M345J14YV6G6B6K5NF2RZH1H"},
-    {t:"オーロラ上映＆トークライブ",c:"ev-blue",cat:"文化・観光",date:"11月8日（日）",loc:"大津市生涯学習センター1階ホール",url:"https://otsu-event.site/events/01M0VZ7287W7XYJ4WTFDHXRV4C"},
-    {t:"乙女文楽公演",c:"ev-blue",cat:"文化・観光",date:"11月8日（日）",loc:"大津市伝統芸能会館",url:"https://otsu-event.site/events/01M346CZ7A8H6Q3GZ5S8FWWRCS"},
-    {t:"いけばな体験教室",c:"ev-blue",cat:"文化・観光",date:"11月8日（日）",loc:"近江勧学館",note:"大津市後援事業",url:"https://otsu-event.site/events/01KXM8FRRKEN7ZMZ2DCSSE7ZPQ"},
-    {t:"秋の紅葉ウォーキング",c:"ev-teal",cat:"健康体操・講座",date:"11月8日（日）",loc:"滋賀ダイハツアリーナ",url:"https://otsu-event.site/events/01M44T0EZ4HQ42TC4T6X8MASWA"}
-  ],
-  "0-9":[
-    {t:"コールBouquet 無料体験会",c:"ev-purple",cat:"リズム・習い事",date:"11月9日（月）",time:"11:00〜12:00（練習見学10:00〜11:00）",loc:"滋賀コミュニティセンター 3階大会議室",note:"予約不要。女声合唱。経験不問",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"わくわくひろば（2・3歳児）木の実などの自然物で遊ぼう",c:"ev-yochien",cat:"志賀幼稚園",date:"11月9日（月）",time:"9:30〜11:00",loc:"志賀幼稚園",note:"2・3歳児親子通園事業。持ち物：上靴・水筒・タオル・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"}
-  ],
-  "0-10":[
-    {t:"浮御堂ご本尊 阿弥陀如来像特別公開 最終日（11/1〜）",c:"ev-blue",cat:"文化・観光",date:"11月1日〜10日",loc:"浮御堂（大津市本堅田1丁目16-18）",note:"料金300円",url:"https://otsu.or.jp/event/events165"},
-    {t:"子育て相談「母と子の健康について」",c:"ev-green",cat:"子育て・健康",date:"11月10日（火）",note:"要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"あかちゃんとおでかけ（1日目/2日間）",c:"ev-green",cat:"子育て・健康",date:"11月10日・17日",note:"要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"なかよしひろば（0〜2歳児）木の実などの自然物で遊ぼう",c:"ev-yochien",cat:"志賀幼稚園",date:"11月10日（火）",time:"10:00〜11:20",loc:"志賀幼稚園",note:"0〜2歳児対象・親子の遊び場",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"},
-    {t:"埋蔵文化財みにみに展「大津むかし・むかーし」 開幕（〜2027/1/29）",c:"ev-blue",cat:"文化・観光",date:"11月10日〜2027年1月29日",loc:"埋蔵文化財調査センター・市役所1階市民ギャラリー",note:"無料",url:"https://otsu-event.site/events/01M5D8M8FFSQKXWA9VZTHTY6F4"}
-  ],
-  "0-11":[
-    {t:"ことばの発達を育むために",c:"ev-green",cat:"子育て・健康",date:"11月11日（水）",loc:"ふれあいプラザ5階",cap:"40名",target:"講師：比良岡氏",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"ごぼう先生のいきいき椅子体操",c:"ev-teal",cat:"健康体操・講座",date:"11月11日（水）",time:"10:00〜11:00",loc:"滋賀コミュニティセンター 3階大会議室",note:"運動できる服装で。問合せ 077-526-8585",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"2日で学ぶ介護技術教室（1日目/2日間）",c:"ev-amber",cat:"地域・まちづくり",date:"11月11日・25日",loc:"大津市生涯学習センター 4階視聴覚室",url:"https://otsu-event.site/"}
-  ],
-  "0-13":[
-    {t:"地域であそぼう（坂本）",c:"ev-green",cat:"子育て・健康",date:"11月13日（金）",time:"9:45 浜大津駅集合",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"離乳食教室（7〜9ヶ月）",c:"ev-green",cat:"子育て・健康",date:"11月13日（金）",note:"要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"石山寺 あたら夜もみじ 開幕（〜11/29）",c:"ev-blue",cat:"文化・観光",date:"11月13日〜11月29日",loc:"石山寺",time:"17:30〜21:00（最終入山20:30）",url:"https://otsu.or.jp/event"},
-    {t:"認知症サポーター養成講座",c:"ev-amber",cat:"地域・まちづくり",date:"11月13日（金）",loc:"大津市民文化会館 1階多目的ホール",url:"https://otsu-event.site/"},
-    {t:"ととけっこおはなし会",c:"ev-green",cat:"子育て・健康",date:"11月13日（金）",time:"10:30〜10:50",loc:"大津市立図書館（浜大津）",note:"乳幼児と保護者。自由参加・定員20名",url:"https://www.library.otsu.shiga.jp/"}
-  ],
-  "0-14":[
-    {t:"大津公民館文化祭（1日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"11月14日・15日",loc:"大津公民館",url:"https://otsu-event.site/"},
-    {t:"公式アプリ【トクイコ】ブランチ大津京キャンペーン",c:"ev-coral",cat:"ブランチ大津京",date:"11月14日（土）",loc:"ブランチ大津京内レストラン＆グルメ店舗",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
-    {t:"ブランチ手作りマルシェ（1日目/2日間）",c:"ev-coral",cat:"ブランチ大津京",date:"11月14日・15日",loc:"ブランチさんかく広場・近江神宮外苑公園",note:"毎月第2土曜と翌日曜開催（ページ記載のルールによる）",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
-    {t:"押し花タンブラー作り（1日目/2日間）",c:"ev-otsukan",cat:"びわ湖大津館",date:"11月14日・15日",time:"11:00〜15:00",loc:"びわ湖大津館",url:"https://www.biwako-otsukan.jp/event_detail.php?no=195"},
-    {t:"子ども映画会「はたらく細胞 特別編」",c:"ev-green",cat:"子育て・健康",date:"11月14日（土）",time:"10:30〜10:53",loc:"大津市立図書館（浜大津）",note:"幼児・児童と保護者。自由参加・定員60名",url:"https://www.library.otsu.shiga.jp/"},
-    {t:"大津赤十字病院 メディカルパーク",c:"ev-green",cat:"子育て・健康",date:"11月14日（土）",loc:"大津赤十字病院",note:"無料",url:"https://otsu-event.site/events/01M5DJF1SC6MBCE3JFGHZSXNQY"},
-    {t:"秋の植物観察会〜皇子が丘公園で秋を見つけよう〜",c:"ev-amber",cat:"地域・まちづくり",date:"11月14日（土）",loc:"皇子が丘公園",note:"関西文化の日",url:"https://otsu-event.site/events/01M2PMB8V2Q96MRYZMJG2HRDJJ"},
-    {t:"比叡探訪 北嶺回峰行者の行者道を辿る",c:"ev-blue",cat:"文化・観光",date:"11月14日（土）",loc:"比叡山延暦寺",url:"https://otsu-event.site/events/01KKCJFDWQ0F9GBKCFV4TSS8HW"},
-    {t:"歴博講座「資料で読み解く大津事件」",c:"ev-blue",cat:"文化・観光",date:"11月14日（土）",loc:"大津市歴史博物館",url:"https://otsu-event.site/events/01M03TYFHVXXYZF188SF93RN2X"},
-    {t:"「青鬼太鼓」奉納演奏",c:"ev-blue",cat:"文化・観光",date:"11月14日（土）",loc:"石山寺 東大門前",url:"https://otsu-event.site/events/01M65KBYQ8H0KMYAWXY46JRHHK"},
-    {t:"教育相談講演会",c:"ev-green",cat:"子育て・健康",date:"11月14日（土）",loc:"明日都浜大津4階 ふれあいプラザ視聴覚室",url:"https://otsu-event.site/events/01M5ZE8N0GHCNV6XZF6S1W1V5R"}
-  ],
-  "0-15":[
-    {t:"大津公民館文化祭（2日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"11月14日・15日",loc:"大津公民館",url:"https://otsu-event.site/"},
-    {t:"親子リトミック おひさまクラブ",c:"ev-purple",cat:"リズム・習い事",date:"11月15日（日）",time:"10:30〜11:15",loc:"滋賀コミュニティセンター 1F和室",target:"1〜6歳",note:"初回無料／2回目以降1,000円/お子様1人。申込：北川和美 090-7365-5113",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"旧竹林院の紅葉 開幕（〜12/10）",c:"ev-blue",cat:"文化・観光",date:"11月15日〜12月10日",loc:"旧竹林院（坂本）",url:"https://otsu-event.site/"},
-    {t:"ブランチ手作りマルシェ（2日目/2日間）",c:"ev-coral",cat:"ブランチ大津京",date:"11月14日・15日",loc:"ブランチさんかく広場・近江神宮外苑公園",note:"毎月第2土曜と翌日曜開催（ページ記載のルールによる）",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
-    {t:"押し花タンブラー作り（2日目/2日間）",c:"ev-otsukan",cat:"びわ湖大津館",date:"11月14日・15日",time:"11:00〜15:00",loc:"びわ湖大津館",url:"https://www.biwako-otsukan.jp/event_detail.php?no=195"},
-    {t:"おかずマルシェ＆魅惑のスイーツ",c:"ev-amber",cat:"地域・まちづくり",date:"11月15日（日）",loc:"大津駅前ひろば（JR大津駅北口すぐ）",url:"https://otsu.or.jp/event"},
-    {t:"吟詠と剣詩舞の集い（大津市文化祭）",c:"ev-blue",cat:"文化・観光",date:"11月15日（日）",loc:"大津市伝統芸能会館",url:"https://otsu-event.site/events/01M346CZ7B51NY1X148FWY4X7R"},
-    {t:"めぐるマルシェ",c:"ev-amber",cat:"地域・まちづくり",date:"11月15日（日）",loc:"大津港シンボル緑地公園",url:"https://otsu-event.site/events/01M6B0PKTHJYE7DQAYXC1WKW7C"},
-    {t:"浜大津こだわり朝市",c:"ev-amber",cat:"地域・まちづくり",date:"11月15日（日）",loc:"京阪電車びわ湖浜大津駅周辺",url:"https://otsu-event.site/events/01M67CNKQR52J3TB4D1R1NYDXZ"},
-    {t:"町家で学ぶ「世界と大津のフ・シ・ギ」大津の鉄道歴史のなぞ解き",c:"ev-amber",cat:"地域・まちづくり",date:"11月15日（日）",time:"10:00〜12:00",loc:"リュエルしなやか（中央1丁目）",note:"参加費 子ども1人500円（2人目300円、4回セット1,800円）。親子20組（小3以上）先着。問合：しなやかシニアの会 077-558-7233",url:"https://otsu-event.site/events/01M29CHW1VD2RYSGA5XVYS1YR8"}
-  ],
-  "0-16":[
-    {t:"第53回ふれあい文化祭 作品展（〜11/30）絵手紙・写俳・竹灯籠",c:"ev-amber",cat:"地域・まちづくり",date:"11月16日〜30日",loc:"滋賀コミュニティセンター Bunkyouギャラリー",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"わくわくひろば（2・3歳児）幼稚園でお弁当を食べよう",c:"ev-yochien",cat:"志賀幼稚園",date:"11月16日（月）",time:"11:30〜13:00",loc:"志賀幼稚園",note:"2・3歳児親子通園事業。お弁当持参",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"},
-    {t:"大津市人権講座「自分らしく生きるヒント」（1日目/2日間）",c:"ev-teal",cat:"健康体操・講座",date:"11月16日・12月10日",loc:"大津市役所 新館7階大会議室",note:"専門家や落語家から楽しく学ぶ",url:"https://otsu-event.site/events/01M5ZCH47FAB0KC18ZADXM81DE"},
-    {t:"ポールウォーキングで楽しく健康づくり",c:"ev-teal",cat:"健康体操・講座",date:"11月16日（月）",time:"10:00〜12:00（受付9:30〜）",loc:"ブランチ大津京 ハッシュタグ大津京",note:"65歳以上の市民、先着30人。ウォーキング・栄養の講座とポールウォーキング体験（ポール無料レンタル）。申込：長寿福祉課 077-528-2741（受付は11/13まで）",url:"https://koho-otsu.jp/202611-info-26110045/"}
-  ],
-  "0-17":[
-    {t:"西教寺 釈迦涅槃図特別公開 開幕（〜11/25）",c:"ev-blue",cat:"文化・観光",date:"11月17日〜25日",loc:"西教寺（大津市坂本5丁目13-1）",note:"料金500円。問合：077-578-0013",url:"https://otsu.or.jp/event/events165"},
-    {t:"あかちゃんとおでかけ（2日目/2日間）",c:"ev-green",cat:"子育て・健康",date:"11月10日・17日",note:"要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"めざそう！健腸長寿 健康セミナー（血管年齢・握力測定）",c:"ev-teal",cat:"健康体操・講座",date:"11月17日（火）",time:"10:00〜（1時間半程度）",loc:"滋賀コミュニティセンター 3階大会議室",cap:"申込10/26〜10/30",stuff:"筆記用具・飲み物",note:"参加費無料。男性も参加OK（自治連合会女性部）",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"なかよしひろば（0〜2歳児）木の実などの自然物で遊ぼう",c:"ev-yochien",cat:"志賀幼稚園",date:"11月17日（火）",time:"10:00〜11:20",loc:"志賀幼稚園",note:"0〜2歳児対象・親子の遊び場",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"},
-    {t:"大津なぎさウオーク〜紅葉はまだ早いか〜",c:"ev-teal",cat:"健康体操・講座",date:"11月17日（火）",loc:"JR大津駅集合",url:"https://otsu-event.site/events/01KFZHJZAKXP3WXQ0VZ1WH3264"},
-    {t:"大津の文学さんぽ",c:"ev-blue",cat:"文化・観光",date:"11月17日（火）",loc:"瀬田・堅田・膳所",note:"事前申込制（受付終了）",url:"https://otsu-event.site/events/01M4V2SFDRQ35CC20THXA69QAX"},
-    {t:"赤ちゃんサロン『ミニ講座』【皇子が丘保育園】",c:"ev-green",cat:"子育て・健康",date:"11月17日（火）",time:"10:00〜",loc:"皇子が丘保育園",url:"https://otsu-city.mamafre.jp/event/"}
-  ],
-  "0-18":[
-    {t:"プチ保健講座「生活リズムの整え方」",c:"ev-green",cat:"子育て・健康",date:"11月18日（水）",note:"要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"子育て相談「子育てについて」",c:"ev-green",cat:"子育て・健康",date:"11月18日（水）",note:"要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
-  ],
-  "0-19":[
-    {t:"足裏健康体操 第2回「足の反射区について」",c:"ev-teal",cat:"健康体操・講座",date:"11月19日（木）",time:"10時〜11時",loc:"滋賀コミュニティセンター 3階大会議室",cap:"20名（1回参加OK！2回参加ならなおOK！）",stuff:"バスタオル・お茶・運動できる服装（はだしになります）",note:"講師：加治孝代さん（滋賀学区在住）。申込9/15〜",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"現役警察官から学ぶ護身術講座",c:"ev-amber",cat:"地域・まちづくり",date:"11月19日（木）",loc:"明日都浜大津4階 ふれあいプラザホール",note:"防犯。無料",url:"https://otsu-event.site/events/01M4V2SFDSKH1KY3J3AXBBPZAQ"}
-  ],
-  "0-20":[
-    {t:"埋蔵文化財 展 最終日（9/1〜）",c:"ev-blue",cat:"文化・観光",date:"9月1日〜11月20日",url:"https://otsu-event.site/"},
-    {t:"リフレッシュ講座",c:"ev-green",cat:"子育て・健康",date:"11月20日（金）",note:"要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"お金の落とし穴回避と賢い消費のコツ",c:"ev-amber",cat:"地域・まちづくり",date:"11月20日（金）",loc:"明日都浜大津5階 ふれあいプラザ大会議室",note:"無料",url:"https://otsu-event.site/events/01M2228MB8S6VAFKPMM6TBGPPE"},
-    {t:"歴博講座 ビゲロー 幻のコレクションと近代日本画の夜明け",c:"ev-blue",cat:"文化・観光",date:"11月20日（金）",loc:"大津市歴史博物館",url:"https://otsu-event.site/events/01M26SX93VX46Z7PERKEWRYJ53"},
-    {t:"ファミリーサポートセンター交流会",c:"ev-green",cat:"子育て・健康",date:"11月20日（金）",loc:"明日都浜大津 ふれあいプラザ4階ホール",url:"https://otsu-event.site/events/01M5ZER9TRGTWYPAHE1C9NKR33"},
-    {t:"くらしの安心カレッジ",c:"ev-teal",cat:"健康体操・講座",date:"11月20日（金）",loc:"明日都浜大津5階 ふれあいプラザ大会議室",url:"https://otsu-event.site/events/01M5ZEATM7G4CSVYBMPP6KCCRA"},
-    {t:"石山寺 特別プログラム「和紗 2Daysライブ」（1日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"11月20日（金）・24日（火）",time:"18:30開演",loc:"石山寺 本堂",note:"あたら夜もみじ 特別プログラム。鑑賞無料（入山料別途）。出演：和紗、北小路直也、花田えみ",url:"https://www.ishiyamadera.or.jp/guide/event/atarayo"},
-    {t:"大津公民館 季節を彩るクラフト講座「クリスマスアレンジメント」（1日目/2日間）",c:"ev-teal",cat:"健康体操・講座",date:"11月20日（金）・21日（土）",time:"13:00〜",loc:"大津公民館",note:"先着各日10人・2,800円。料金・定員あり、要申込（11/3から受付中）。問合：大津公民館 077-526-2666",url:"https://koho-otsu.jp/202611-info-26110028/"}
-  ],
-  "0-21":[
-    {t:"近江神宮 マルシェ\"S\"（1日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"11月21日・22日",loc:"近江神宮（大津市神宮町1-1）",note:"参道の両側に店舗が並ぶマルシェ",url:"https://otsu-event.site/events/01KREZ3CY9BQK43C915M63B28C"},
-    {t:"日吉大社 もみじまつり NAKED GARDEN 秋夜の雅楽と光の調べ 開幕（〜11/29）",c:"ev-blue",cat:"文化・観光",date:"11月21日〜29日 11/23は開催なし",time:"17:00〜21:00",loc:"日吉大社（大津市坂本5丁目1-1）",note:"三千本のもみじで染まる深紅の世界。入苑料は有料（駐車料別途）。主催：株式会社ネイキッド",url:"https://otsu.or.jp/event/hiyoshitaisha_momizimatsuri"},
-    {t:"おとうさんあつまれ！",c:"ev-green",cat:"子育て・健康",date:"11月21日（土）",note:"要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"伊原木香奈先生の季節の寄せ植え教室",c:"ev-otsukan",cat:"びわ湖大津館",date:"11月21日（土）",time:"10:00〜14:30",loc:"びわ湖大津館",note:"予約制",url:"https://www.biwako-otsukan.jp/event_detail.php?no=256"},
-    {t:"まめまめわらべうたおはなし会",c:"ev-green",cat:"子育て・健康",date:"11月21日（土）",time:"10:30〜10:50",loc:"大津市立図書館（浜大津）",note:"乳幼児と保護者。自由参加・定員20名",url:"https://www.library.otsu.shiga.jp/"},
-    {t:"市民公開講座「糖尿病110番」〜糖尿病から考える認知症予防〜",c:"ev-teal",cat:"健康体操・講座",date:"11月21日（土）",loc:"市立大津市民病院",note:"無料",url:"https://otsu-event.site/events/01M34K3JKB2JY1W865996VKE44"},
-    {t:"大津公民館 季節を彩るクラフト講座「クリスマスアレンジメント」（2日目/2日間）",c:"ev-teal",cat:"健康体操・講座",date:"11月20日（金）・21日（土）",time:"13:00〜",loc:"大津公民館",note:"先着各日10人・2,800円。料金・定員あり、要申込（11/3から受付中）。問合：大津公民館 077-526-2666",url:"https://koho-otsu.jp/202611-info-26110028/"},
-    {t:"のぞみちゃん食堂",c:"ev-amber",cat:"地域・まちづくり",date:"11月21日（土）",loc:"のぞみ荘（におの浜4丁目）",note:"無料。主催：社会福祉法人 滋賀県母子福祉のぞみ会",url:"https://otsu-event.site/events/01M6HEPRS2Z9K9NM75GFJEVZK3"}
-  ],
-  "0-22":[
-    {t:"近江神宮 マルシェ\"S\"（2日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"11月21日・22日",loc:"近江神宮（大津市神宮町1-1）",note:"参道の両側に店舗が並ぶマルシェ",url:"https://otsu-event.site/events/01KREZ3CY9BQK43C915M63B28C"},
-    {t:"大津響音楽祭2026秋🍁",c:"ev-coral",cat:"ブランチ大津京",date:"11月22日（日）",time:"11:00〜17:00",loc:"ブランチ大津京 芝生広場（コミュニティエリア）",note:"ハンドメイドマルシェも同時開催",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=8111"},
-    {t:"スポーツ少年団カーニバル",c:"ev-amber",cat:"地域・まちづくり",date:"11月22日（日）",url:"https://otsu-event.site/"},
-    {t:"ばらとアロマのロールオンづくり",c:"ev-otsukan",cat:"びわ湖大津館",date:"11月22日（日）",time:"10:00〜15:00",loc:"びわ湖大津館",note:"予約優先制",url:"https://www.biwako-otsukan.jp/event_detail.php?no=239"},
-    {t:"日舞『湖舞の会』（大津市文化祭）",c:"ev-blue",cat:"文化・観光",date:"11月22日（日）",loc:"大津市伝統芸能会館",url:"https://otsu-event.site/events/01M346CZ7BB5A70QY7MNF8X9VD"},
-    {t:"大津市いけばな芸術展（1日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"11月22日（日）",loc:"大津市生涯学習センター",url:"https://otsu-event.site/events/01M347QT8DA0CPSPX7RDF369FH"},
-    {t:"子どもたちの“今”を知る公開講座（第1回/全4回）",c:"ev-teal",cat:"健康体操・講座",date:"11月22日・23日・12月5日・6日",loc:"滋賀県庁北新館 5-A/5-B会議室、コラボしが21",note:"〜安心して自分の思いを言葉にできない子どもたち〜",url:"https://otsu-event.site/events/01M4YNNBGFJBNEXB5B5A9H7Z2P"},
-    {t:"市民公開講座「男性の育児力をアップデートする」",c:"ev-green",cat:"子育て・健康",date:"11月22日（日）",loc:"大津市民会館 大ホール",url:"https://otsu-event.site/events/01M71W0PFZHCTYEDAE3996JCCN"},
-    {t:"百町保護猫譲渡会＆マルシェ",c:"ev-amber",cat:"地域・まちづくり",date:"11月22日（日）",loc:"ギャラリーQ（中央1丁目）",note:"大津市後援事業",url:"https://otsu-event.site/events/01M4ZKY3NJFST4KA0AQ2EWGVYV"},
-    {t:"秋風のシャンソンコンサート",c:"ev-blue",cat:"文化・観光",date:"11月22日（日）",loc:"しがぎんホール",url:"https://otsu-event.site/events/01M1EM0ZFYPC1YEMBRKR7Z77CP"},
-    {t:"ボードウィービング ワークショップ（ダンボールで織る織物）",c:"ev-teal",cat:"健康体操・講座",date:"11月22日（日）",time:"10:30〜14:00",loc:"大津市生涯学習センター 301学習室",note:"主催：織物の会（11/21〜23の織物展に合わせて開催）",url:"https://otsu-event.site/events/01M71JVJJBD0ZVNRXK0H2MD5XN"}
-  ],
-  "0-23":[
-    {t:"大津市歴史博物館 第101回企画展 最終日（10/10〜）",c:"ev-blue",cat:"文化・観光",date:"10月10日〜11月23日",loc:"大津市歴史博物館",url:"https://otsu-event.site/"},
-    {t:"比叡のもみじ 最終日（10/31〜）",c:"ev-blue",cat:"文化・観光",date:"10月31日〜11月23日",loc:"比叡山",url:"https://otsu-event.site/"},
-    {t:"秋のローズフェスタ 最終日（10/24〜）",c:"ev-blue",cat:"文化・観光",date:"10月24日〜11月23日",url:"https://otsu-event.site/"},
-    {t:"横川中堂内陣拝観 最終日（10/31〜）",c:"ev-blue",cat:"文化・観光",date:"10月31日〜11月23日",loc:"比叡山延暦寺 横川中堂",url:"https://otsu-event.site/"},
-    {t:"ロージーちゃんを探せ！ 最終日（10/24〜）",c:"ev-otsukan",cat:"びわ湖大津館",date:"10月24日〜11月23日",loc:"びわ湖大津館 イングリッシュガーデン",time:"9:00〜16:30",url:"https://www.biwako-otsukan.jp/event_detail.php?no=232"},
-    {t:"大津おやこ劇場『落語』桂九雀",c:"ev-blue",cat:"文化・観光",date:"11月23日（月）",loc:"大津市伝統芸能会館",url:"https://otsu-event.site/events/01M346CZ7BGVTTVJYQ785H8WF7"},
-    {t:"大津市いけばな芸術展（2日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"11月23日（月）",loc:"大津市生涯学習センター",url:"https://otsu-event.site/events/01M347QT8DA0CPSPX7RDF369FH"},
-    {t:"子どもたちの“今”を知る公開講座（第2回/全4回）",c:"ev-teal",cat:"健康体操・講座",date:"11月22日・23日・12月5日・6日",loc:"滋賀県庁北新館 5-A/5-B会議室、コラボしが21",note:"〜安心して自分の思いを言葉にできない子どもたち〜",url:"https://otsu-event.site/events/01M4YNNBGFJBNEXB5B5A9H7Z2P"},
-    {t:"第25回 近江中世城跡 琵琶湖一周のろし駅伝",c:"ev-blue",cat:"文化・観光",date:"11月23日（月・祝）",time:"10:00〜12:00",loc:"大津市内：坂本城 11:33／宇佐山城 11:36（全38城）",note:"長浜市 賤ヶ岳城10時スタート・時計回りで琵琶湖一周のろしをリレー。問合：近江のろしの会事務局 090-5047-0153",src:"のろし駅伝チラシ（PDF）"},
-    {t:"チョークアート「バラを描こう！」",c:"ev-otsukan",cat:"びわ湖大津館",date:"11月23日（月）",time:"10:30〜12:00",loc:"びわ湖大津館",note:"予約制。サイト詳細欄は「11/23(日)」表記だが11/23は月曜（祝）",url:"https://www.biwako-otsukan.jp/event_detail.php?no=230"}
-  ],
-  "0-25":[
-    {t:"西教寺 釈迦涅槃図特別公開 最終日（11/17〜）",c:"ev-blue",cat:"文化・観光",date:"11月17日〜25日",loc:"西教寺（大津市坂本5丁目13-1）",note:"料金500円",url:"https://otsu.or.jp/event/events165"},
-    {t:"子育て相談「発達や成長について」",c:"ev-green",cat:"子育て・健康",date:"11月25日（水）",note:"要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"ごぼう先生のいきいき椅子体操",c:"ev-teal",cat:"健康体操・講座",date:"11月25日（水）",time:"10:00〜11:00",loc:"滋賀コミュニティセンター 3階大会議室",note:"運動できる服装で。問合せ 077-526-8585",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"2日で学ぶ介護技術教室（2日目/2日間）",c:"ev-amber",cat:"地域・まちづくり",date:"11月11日・25日",loc:"大津市生涯学習センター 4階視聴覚室",url:"https://otsu-event.site/"},
-    {t:"おとなのための読み聞かせ喫茶（唐崎公民館）",c:"ev-teal",cat:"健康体操・講座",date:"11月25日（水）",loc:"唐崎公民館 図書コーナー",url:"https://otsu-event.site/events/01M7230YMGJ84AA0TJMFKMQN7K"},
-    {t:"家族もぐもぐクッキング「初めてのクッキング（さつま芋の茶巾しぼり・さつま芋もち）」 申込開始",c:"ev-green",cat:"子育て・健康",date:"11月25日（水）",time:"10:00〜",loc:"大津市子育てひろばゆめっこ",note:"12/16開催分。1歳〜2歳未満の子と保護者・定員6組。QRコードまたは市HP「ゆめっこ通信」から",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-  ],
-  "0-26":[
-    {t:"家族もぐもぐクッキング「ふりかけおにぎりと野菜のみそ汁」",c:"ev-green",cat:"子育て・健康",date:"11月26日（木）",note:"参加費200円/人。要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"あかちゃんとあそぼう（4〜6ヶ月）",c:"ev-green",cat:"子育て・健康",date:"11月26日（木）",note:"要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"天台宗人権啓発公開講座2026",c:"ev-amber",cat:"地域・まちづくり",date:"11月26日（木）",loc:"天台宗務庁（坂本）",note:"無料・要予約",url:"https://otsu-event.site/events/01M228X3FQA8NAF5Y3GCFGS2FA"}
-  ],
-  "0-27":[
-    {t:"お芋マニア 開幕（〜12/27）",c:"ev-coral",cat:"ブランチ大津京",date:"11月27日〜12月27日",loc:"ブランチ大津京",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
-    {t:"あかちゃんとあそぼう（7〜10ヶ月）",c:"ev-green",cat:"子育て・健康",date:"11月27日（金）",note:"要申込",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"離乳食教室（11/27・11/30）",c:"ev-green",cat:"子育て・健康",date:"11月27日・30日",loc:"大津市総合保健センター（明日都浜大津）",note:"要申込",url:"https://otsu-event.site/events/01M34JXXGVHHAZZHF29QZ914YT"},
-    {t:"大津市民陶芸体験講座",c:"ev-teal",cat:"健康体操・講座",date:"11月27日（金）",loc:"大津市生涯学習センター",note:"みんなの伝言板（11月号）",url:"https://otsu-event.site/events/01M5ZG9V9CYWJVRQQZE6PTYAQ0"}
-  ],
-  "0-28":[
-    {t:"近江講談まつり",c:"ev-blue",cat:"文化・観光",date:"11月28日（土）",url:"https://otsu-event.site/"},
-    {t:"文化協会 ふるさと歴史探訪（本堅田あたり）",c:"ev-blue",cat:"文化・観光",date:"11月28日（土）",note:"詳しくは回覧・ポスターをご覧ください",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"親子リトミック おひさまクラブ",c:"ev-purple",cat:"リズム・習い事",date:"11月28日（土）",time:"10:30〜11:15",loc:"滋賀コミュニティセンター 3F大会議室",target:"1〜6歳",note:"初回無料／2回目以降1,000円/お子様1人。申込：北川和美 090-7365-5113",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"こどもワークショップ あそびにっく【11月】",c:"ev-coral",cat:"ブランチ大津京",date:"11月1日・28日",time:"11:00〜15:00",loc:"ブランチ大津京 2階ニトリ横",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
-    {t:"日本の真ん中フェスティバル 津軽三味線・津軽民謡全国大会inびわ湖（1日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"11月28日・29日",loc:"大津市民会館 大ホール",url:"https://otsu-event.site/"},
-    {t:"としょかんおはなし会",c:"ev-green",cat:"子育て・健康",date:"11月28日（土）",time:"14:00〜14:30",loc:"大津市立図書館（浜大津）",note:"幼児・児童と保護者。自由参加・定員20名",url:"https://www.library.otsu.shiga.jp/"},
-    {t:"自転車乗り方教室",c:"ev-coral",cat:"ブランチ大津京",date:"11月28日（土）",time:"9:00〜11:30",loc:"ブランチ大津京 D駐車場",note:"市内在住の4歳〜小学生（保護者同伴）。無料・先着32名。申込は11/20 17時まで。雨天中止",url:"https://otsu-city.mamafre.jp/event/"},
-    {t:"親子でわくわく運動あそび（4歳〜小2）",c:"ev-green",cat:"子育て・健康",date:"11月28日（土）",loc:"皇子が丘公園体育館",note:"未就学児の部11:00〜12:00／小学生の部13:30〜14:30。申込受付終了",url:"https://otsu-event.site/events/01M2PWK287A151M76HDKVCSW5J"},
-    {t:"発掘調査成果報告会2026",c:"ev-blue",cat:"文化・観光",date:"11月28日（土）",loc:"大津市埋蔵文化財調査センター",url:"https://otsu-event.site/events/01M5BEXMZADP2J5HP8QJEKTSP5"},
-    {t:"近江学MUSUBU座「水土日から考える」",c:"ev-blue",cat:"文化・観光",date:"11月28日（土）",loc:"成安造形大学 聚英ホール",url:"https://otsu-event.site/events/01M09EB4DJ589SER4XZ6PJYDXD"},
-    {t:"生涯学習センター 子ども映画会",c:"ev-green",cat:"子育て・健康",date:"11月28日（土）",loc:"大津市生涯学習センター",url:"https://otsu-event.site/events/01M5ZFHWQAYJX8MYS0JM6C8FX3"},
-    {t:"大津市民短歌・俳句大会",c:"ev-blue",cat:"文化・観光",date:"11月28日（土）",loc:"大津市役所 新館7階特別会議室",url:"https://otsu-event.site/events/01M5ZEN098FZ71EP2FQ0N1ARRA"},
-    {t:"L.D.Cダンスフェスタ",c:"ev-blue",cat:"文化・観光",date:"11月28日（土）",loc:"大津市民文化会館",note:"みんなの伝言板（11月号）",url:"https://otsu-event.site/events/01M5ZGJV36AXCG5KWXMVAWJH5F"},
-    {t:"こだまわっしょいまつり",c:"ev-amber",cat:"地域・まちづくり",date:"11月28日（土）",loc:"社会就労センターこだま（馬場2丁目）",note:"みんなの伝言板（11月号）",url:"https://otsu-event.site/events/01M5ZG9V9DNDSZ4VN2332YMAHA"},
-    {t:"ナカマチのひみつきち（図書館おはなし会＆外国絵本のおはなし会）",c:"ev-green",cat:"子育て・健康",date:"11月28日（土）",loc:"ナカマチスタジオ（長等2丁目）",url:"https://otsu-event.site/events/01M6W2KZZAS0A0W2W7TVGDJ061"},
-    {t:"みんなでうたおうワークショップ（大津児童合唱団）",c:"ev-purple",cat:"リズム・習い事",date:"11月28日（土）",time:"13:30〜",loc:"大津公民館",note:"年長児〜小学3年生対象。料金1,000円・要申込。11〜3月の第3土曜（11月は第4土曜）開催、本番は3/28。問合：大津児童合唱団 090-9270-1557",url:"https://koho-otsu.jp/202611-messageboard/"}
-  ],
-  "0-29":[
-    {t:"🌈キッズ遊園地（2日目/2日間）",c:"ev-coral",cat:"ブランチ大津京",date:"11月28日（土）・29日（日）",time:"10:00〜17:00",loc:"ブランチ大津京 ブランチさんかく広場",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
-    {t:"骨密度測定・骨粗しょう症 健康勉強会",c:"ev-jichi",cat:"自治会回覧",date:"11月29日（日）",time:"10:00〜11:00 骨密度測定／11:00〜12:00 説明",loc:"勧学自治会館",target:"20歳以上の方が測定可能",stuff:"脱ぎやすい靴下",note:"大津市中すこやか相談所の職員2名が来場。参加費無料・事前申込不要（当日直接会場へ）。診断を行うものではありません",src:"柳川北自治会 回覧"},
-    {t:"日吉大社 もみじまつり NAKED GARDEN 最終日（11/21〜）",c:"ev-blue",cat:"文化・観光",date:"11月21日〜29日",time:"17:00〜21:00",loc:"日吉大社（大津市坂本5丁目1-1）",note:"入苑料は有料（駐車料別途）",url:"https://otsu.or.jp/event/hiyoshitaisha_momizimatsuri"},
-    {t:"石山寺 あたら夜もみじ 最終日（11/13〜）",c:"ev-blue",cat:"文化・観光",date:"11月13日〜11月29日",loc:"石山寺",time:"17:30〜21:00（最終入山20:30）",url:"https://otsu.or.jp/event"},
-    {t:"日本の真ん中フェスティバル 津軽三味線・津軽民謡全国大会inびわ湖（2日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"11月28日・29日",loc:"大津市民会館 大ホール",url:"https://otsu-event.site/"},
-    {t:"畑中晴文先生のミモザリース作り",c:"ev-otsukan",cat:"びわ湖大津館",date:"11月29日（日）",time:"10:30〜12:00",loc:"びわ湖大津館",note:"予約制",url:"https://www.biwako-otsukan.jp/event_detail.php?no=198"},
-    {t:"ととけっこおはなし会",c:"ev-green",cat:"子育て・健康",date:"11月29日（日）",time:"10:30〜10:50",loc:"大津市立図書館（浜大津）",note:"乳幼児と保護者。自由参加・定員20名",url:"https://www.library.otsu.shiga.jp/"},
-    {t:"大津市科学館 プラネタリウム工事見学会",c:"ev-green",cat:"子育て・健康",date:"11月29日（日）",loc:"大津市科学館",note:"無料",url:"https://otsu-event.site/events/01M55V1D0TJJP6CTHMHZ1B7Z0K"},
-    {t:"尺・琴・三弦の発表会",c:"ev-blue",cat:"文化・観光",date:"11月29日（日）",loc:"大津市伝統芸能会館",note:"無料",url:"https://otsu-event.site/events/01M346CZ7CS5WR8TJP38NRH8PP"},
-    {t:"リプルのファミリーコンサート",c:"ev-blue",cat:"文化・観光",date:"11月29日（日）",loc:"北部地域文化センター 文化ホール",note:"無料",url:"https://otsu-event.site/events/01M1EPD71252JJ3W4WQ966X79V"},
-    {t:"世界のダンスを体験しよう！",c:"ev-green",cat:"子育て・健康",date:"11月29日（日）",loc:"におの浜ふれあいスポーツセンター",note:"みんなの伝言板（11月号）",url:"https://otsu-event.site/events/01M5ZGJVAS4JJHNTKGZRNBFGHP"},
-    {t:"ゆるスポーツ in 大津 2026",c:"ev-green",cat:"子育て・健康",date:"11月29日（日）",loc:"SG-Park（二本松）",url:"https://otsu-event.site/events/01M6GJWCQ2S8KHQZMK526NDTYM"},
-    {t:"町家で学ぶ「世界と大津のフ・シ・ギ」どうなってる？素粒子の世界",c:"ev-amber",cat:"地域・まちづくり",date:"11月29日（日）",time:"10:00〜12:00",loc:"リュエルしなやか（中央1丁目）",note:"参加費 子ども1人500円（2人目300円、4回セット1,800円）。親子20組（小3以上）先着。問合：しなやかシニアの会 077-558-7233",url:"https://otsu-event.site/events/01M29CHW1VD2RYSGA5XVYS1YR8"},
-    {t:"大津公民館 まねっこアーティストランタン作り体験教室",c:"ev-teal",cat:"健康体操・講座",date:"11月29日（日）",time:"14:00〜",loc:"大津公民館",note:"小学生以上（4年生以下は保護者同伴）、先着12人・1,000円。料金・定員あり、要申込（11/3から受付中）。問合：大津公民館 077-526-2666",url:"https://koho-otsu.jp/202611-info-26110028/"},
-    {t:"ヘチマっこ探偵団 〜収穫祭〜",c:"ev-coral",cat:"ブランチ大津京",date:"11月29日（日）",time:"10:00〜12:00",loc:"ブランチ大津京 ハッシュタグ大津京シェアスペース",note:"クイズや実験で琵琶湖の環境を学ぶ体験会・ヘチマ収穫。参加費無料",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=8052"},
-  ],
-  "0-30":[
-    {t:"第53回ふれあい文化祭 作品展示 最終日（10/1〜）",c:"ev-amber",cat:"地域・まちづくり",date:"10月1日〜11月30日 平日9時〜17時",loc:"滋賀コミュニティセンター1階 Bunkyouギャラリー",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"伝教大師1200年大遠忌記念「比叡山至宝展」後期 最終日（10/3〜）",c:"ev-blue",cat:"文化・観光",date:"10月3日〜11月30日",loc:"比叡山延暦寺",note:"料金：大人500円・中高生300円・小学生100円",url:"https://otsu.or.jp/event/events165"},
-    {t:"日吉大社 西本宮神輿 特別装備展示 最終日（11/1〜）",c:"ev-blue",cat:"文化・観光",date:"11月1日〜30日",loc:"日吉大社（大津市坂本5丁目1-1）",note:"入苑協賛料：大人300円・子供150円",url:"https://otsu.or.jp/event/events165"},
-    {t:"石山寺と紫式部展 最終日（9/1〜）",c:"ev-blue",cat:"文化・観光",date:"9月1日〜11月30日",loc:"石山寺",url:"https://otsu-event.site/"},
-    {t:"日吉大社 もみじ祭 最終日（11/1〜）",c:"ev-blue",cat:"文化・観光",date:"11月1日〜11月30日",loc:"日吉大社",url:"https://otsu-event.site/"},
-    {t:"わくわくひろば（2・3歳児）体を使って遊ぼう",c:"ev-yochien",cat:"志賀幼稚園",date:"11月30日（月）",time:"9:30〜11:00",loc:"志賀幼稚園",note:"2・3歳児親子通園事業。持ち物：上靴・水筒・タオル・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"},
-    {t:"離乳食教室（11/27・11/30）",c:"ev-green",cat:"子育て・健康",date:"11月27日・30日",loc:"大津市総合保健センター（明日都浜大津）",note:"要申込",url:"https://otsu-event.site/events/01M34JXXGVHHAZZHF29QZ914YT"}
-  ],
-  "1-1":[
     {t:"科学館 科学工作教室「ブーブー笛とウグイス笛」 申込開始（〜12/9）",c:"ev-green",cat:"子育て・健康",date:"12月1日（火）〜9日（水）",time:"9:00〜",loc:"（開催：1月30日（土）14:00〜16:00 大津市科学館）",note:"県内在住・在学の小学1・2年生と保護者 12組（多数抽選）。料金700円。電子申請サービスで",url:"https://koho-otsu.jp/202612-info-26120023/"},
     {t:"市民フォーラム「がん防災」 申込開始",c:"ev-teal",cat:"健康体操・講座",date:"12月1日（火）",loc:"（開催：2月6日（土）13:30〜15:30 明日都浜大津4階ふれあいプラザホール）",note:"講師：押川勝太郎氏。先着160人。電子申請・電話・FAXで健康推進課へ 077-528-2748",url:"https://koho-otsu.jp/202612-info-26120033/"},
     {t:"西教寺 イクサガミ巨大像 開催中（〜12/31）",c:"ev-blue",cat:"文化・観光",date:"2月25日〜12月31日",loc:"西教寺",url:"https://otsu.or.jp/event"},
@@ -471,9 +218,18 @@ const EVENTS={
     {t:"埋蔵文化財みにみに展「大津むかし・むかーし」 開催中（〜2027/1/29）",c:"ev-blue",cat:"文化・観光",date:"11月10日〜2027年1月29日",loc:"埋蔵文化財調査センター・市役所1階市民ギャラリー",note:"無料",url:"https://otsu-event.site/events/01M5D8M8FFSQKXWA9VZTHTY6F4"},
     {t:"子育て相談「食事について」",c:"ev-green",cat:"子育て・健康",date:"12月1日（火）",time:"9:30〜12:00",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
     {t:"おおつパパスクール「父と子のトランプマジック入門」 申込開始",c:"ev-green",cat:"子育て・健康",date:"12月1日（火）",time:"12:00〜",loc:"大津市電子申請サービス",note:"12/20開催分。5〜12歳の子と父親・定員15組",url:"https://otsu-event.site/events/01M7MNPBZCE3QXDE8ADFH8JQHF"},
-    {t:"ふしぎ散策 〜pook 不思議をめぐるデジタルアート展〜 開催中（〜12/20）",c:"ev-coral",cat:"ブランチ大津京",date:"10月28日〜12月20日",loc:"ブランチ大津京 カプリチョーザ前特設会場",note:"pookによる体験型デジタルアート（7作品）。子どもから大人まで",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=8243"},
+    {t:"ふしぎ散策 〜pook 不思議をめぐるデジタルアート展〜 開催中（〜12/20）",c:"ev-coral",cat:"ブランチ大津京",date:"10月28日〜12月20日",loc:"ブランチ大津京 カプリチョーザ前特設会場",note:"pookによる体験型デジタルアート（7作品）。子どもから大人まで",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=8243"}
   ],
-  "1-5":[
+  "0-3":[
+    {t:"秋季特別展「百済寺と近江の仏教美術」鑑賞とお食事（ミホミュージアム バスツアー）",c:"ev-amber",cat:"地域・まちづくり",date:"12月3日（木）",time:"10:00集合〜14:50解散",loc:"集合・解散：石山駅3番バス乗り場",note:"60歳以上20名（先着順）、参加費4,700円（交通費・入館料・お弁当代）。11/13から受付中：滋賀コミュニティセンター 077-526-8585",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
+    {t:"虐待防止ファミリーケア研修",c:"ev-green",cat:"子育て・健康",date:"12月3日（木）",loc:"大津市役所 新館7階大会議室",note:"無料",url:"https://otsu-event.site/events/01M4V2SFDSTS7Q99V39CP3F6XS"},
+    {t:"認知症ファミリーケア研修",c:"ev-teal",cat:"健康体操・講座",date:"12月3日（木）",loc:"大津市役所 新館7階大会議室",url:"https://otsu-event.site/events/01M5ZFNZJ22KT1ZPZFW9FWXZ3J"},
+    {t:"離乳食教室（4〜6ヶ月）",c:"ev-green",cat:"子育て・健康",date:"12月3日（木）",time:"10:30〜",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
+  ],
+  "0-4":[
+    {t:"感動溢れるチャリティコンサート",c:"ev-blue",cat:"文化・観光",date:"12月4日（金）",time:"13:30〜",loc:"旧大津公会堂",note:"料金500円。問合：パフト倶楽部 080-2440-8076",url:"https://koho-otsu.jp/202612-messageboard/"}
+  ],
+  "0-5":[
     {t:"アートでつながる国際交流ワークショップ（もあもあアート展関連）",c:"ev-blue",cat:"文化・観光",date:"12月5日（土）",time:"13:30〜15:30",loc:"スカイプラザ浜大津6階 交流コーナー",note:"セルビアから来た絵の先生と作品づくり。年長児〜小学生 先着10人、1,000円。窓口か電話で 077-525-0022",url:"https://koho-otsu.jp/202612-calendar/"},
     {t:"びわ湖大津館 イルミネーション「光が織りなす世界旅行」 開幕（〜1/31）",c:"ev-otsukan",cat:"びわ湖大津館",date:"12月5日（土）〜1月31日（日）",time:"17:00〜20:30（最終入場20:00）",loc:"びわ湖大津館 イングリッシュガーデン",note:"成安造形大学の学生によるイルミネーション。料金：高校生以上800円・小中学生400円。12月は毎日、1月は土日祝のみ（1/1〜8は休み）",url:"https://koho-otsu.jp/202612-calendar/"},
     {t:"♻ 資源ごみ回収日",c:"ev-jichi",cat:"自治会回覧",date:"12月5日（土）",time:"9時までにごみ集積所へ",loc:"ごみ集積所（柳川北自治会）",note:"ゴミ集積所まで運べない場合は、8:30までに家の前に出しておいてください。役員が車で回収に回ります。【対象】雑誌・雑がみ・新聞・段ボール・アルミ缶・古布",url:"https://drive.google.com/file/d/1CpGC3o1Y9FWvOr4UaI2MciNqpGqdcV8Q/view?usp=drive_link"},
@@ -486,8 +242,10 @@ const EVENTS={
     {t:"人権週間映画上映会",c:"ev-amber",cat:"地域・まちづくり",date:"12月5日（土）",time:"14:00〜16:00",loc:"大津市立図書館（本館）3階 視聴覚ホール",note:"性的マイノリティの人権について考える映画上映会。主催：大津地方法務局・滋賀県人権擁護委員連合会",url:"https://otsu-event.site/events/01M7MPGVT7RBXKBSCHHDVSQG1Z"},
     {t:"オペラ講座『ドン・ジョヴァンニ』（第1回/全2回）",c:"ev-blue",cat:"文化・観光",date:"12月5日（土）・20日（日）",time:"14:30〜16:30",loc:"コラボしが21 大会議室（3階）",note:"講師：東条碩夫（音楽評論家）。主催：びわ湖ホール",url:"https://www.biwako-hall.or.jp/performance/don_giovanni_lecture2026"},
     {t:"おはなし劇場（ゆめっこ職員）",c:"ev-green",cat:"子育て・健康",date:"12月5日（土）",time:"11:30〜・14:00〜",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+    {t:"こどもワークショップ あそびにっく【12月】",c:"ev-coral",cat:"ブランチ大津京",date:"12月5日（土）・20日（日）",time:"11:00〜15:00（受付10:30〜）",loc:"ブランチ大津京 2階ニトリ横",note:"12/5：クリスマスエンジェルを彩ろう！・ナンバープレートをつくろう（4才〜、各30名）。公式LINE登録等の参加条件あり",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=2829"},
+    {t:"クリスマスマルシェ（なぎさのテラス）（1日目/2日間）",c:"ev-amber",cat:"地域・まちづくり",date:"12月5日（土）・6日（日）",time:"15:00〜20:00",loc:"大津湖岸なぎさ公園 なぎさのテラス（打出の森）",note:"入場無料",url:"https://otsu-event.site/events/01M8DPCW21MZM4SZ9Q63XT7R4Z"}
   ],
-  "1-6":[
+  "0-6":[
     {t:"門前町“さかもと”まち歩き",c:"ev-amber",cat:"地域・まちづくり",date:"12月6日（日）",time:"12:30集合",loc:"坂本市民センター",note:"要申込。問合：坂本学区まちづくり協議会 077-579-5006",url:"https://koho-otsu.jp/202612-messageboard/"},
     {t:"食品添加物講演会",c:"ev-teal",cat:"健康体操・講座",date:"12月6日（日）",time:"10:30〜",loc:"ふれあいプラザ（明日都浜大津）",note:"要申込。問合：滋賀県保険医協会 077-522-1152",url:"https://koho-otsu.jp/202612-messageboard/"},
     {t:"西教寺 客殿 内部初公開 最終日（11/7〜）",c:"ev-blue",cat:"文化・観光",date:"11月7日〜12月6日",loc:"西教寺",url:"https://otsu.or.jp/event"},
@@ -507,22 +265,33 @@ const EVENTS={
     {t:"大津公民館 年越しそば打ち体験講座",c:"ev-teal",cat:"健康体操・講座",date:"12月6日（日）",time:"10:00〜",loc:"大津公民館",note:"小学5年生以上（小学生は保護者同伴）、先着12人・3,000円。料金・定員あり、要申込（11/3から受付中）。問合：大津公民館 077-526-2666",url:"https://koho-otsu.jp/202611-info-26110028/"},
     {t:"石山寺 仏名会（1日目/3日間）",c:"ev-blue",cat:"文化・観光",date:"12月6日（日）〜8日（火）",loc:"石山寺 本堂",url:"https://www.ishiyamadera.or.jp/guide/event/butsumyoe"},
     {t:"ペットフェス inブランチ大津京",c:"ev-coral",cat:"ブランチ大津京",date:"12月6日（日）",time:"11:00〜16:00",loc:"ブランチさんかく広場",note:"ペットファッションショー、チェキ撮影会、マルシェ",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=8360"},
+    {t:"クリスマスマルシェ（なぎさのテラス）（2日目/2日間）",c:"ev-amber",cat:"地域・まちづくり",date:"12月5日（土）・6日（日）",time:"15:00〜20:00",loc:"大津湖岸なぎさ公園 なぎさのテラス（打出の森）",note:"入場無料",url:"https://otsu-event.site/events/01M8DPCW21MZM4SZ9Q63XT7R4Z"},
+    {t:"ハロー★クリスマス（びわ湖浜大津駅）",c:"ev-amber",cat:"地域・まちづくり",time:"10:00〜15:00",loc:"京阪びわ湖浜大津駅（浜大津スカイクロス）",note:"入場無料。主催：まちづくり大津",url:"https://otsu-event.site/events/01M8DP93RW226KN9E4BHZZPQ1D",date:"12月6日（日）"},
+    {t:"生涯学習センター 第45回ファミリージャンボリー＆さよならの集い",c:"ev-amber",cat:"地域・まちづくり",time:"10:00〜15:30",loc:"大津市生涯学習センター ホール",note:"入場無料。主催：滋賀県レークサイドファミリースクエアーズ",url:"https://otsu-event.site/events/01M8RR6J0CM94SYRMAFHHM6BF3",date:"12月6日（日）"}
   ],
-  "1-7":[
+  "0-7":[
     {t:"比叡の秋めぐり 最終日（10/10〜）",c:"ev-blue",cat:"文化・観光",date:"10月10日〜12月7日",loc:"比叡山延暦寺（横川駐車場特設会場ほか）",url:"https://otsu.or.jp/event"},
     {t:"わくわくひろば（2・3歳児）簡単なルールのある遊びをしよう",c:"ev-yochien",cat:"志賀幼稚園",date:"12月7日（月）",time:"9:30〜11:00",loc:"志賀幼稚園",note:"2・3歳児親子通園事業。持ち物：上靴・水筒・タオル・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"},
-    {t:"石山寺 仏名会（2日目/3日間）",c:"ev-blue",cat:"文化・観光",date:"12月6日（日）〜8日（火）",loc:"石山寺 本堂",url:"https://www.ishiyamadera.or.jp/guide/event/butsumyoe"},
+    {t:"石山寺 仏名会（2日目/3日間）",c:"ev-blue",cat:"文化・観光",date:"12月6日（日）〜8日（火）",loc:"石山寺 本堂",url:"https://www.ishiyamadera.or.jp/guide/event/butsumyoe"}
   ],
-  "1-9":[
+  "0-8":[
+    {t:"3R教室（1月分） 申込開始",c:"ev-teal",cat:"健康体操・講座",date:"12月8日（火）",time:"9:00〜",loc:"電話申込",note:"1/9すそタックパンツ・1/19コンパクトバッグ（環境美化センター）ほか。各500円・先着15人。大津環境テクノロジー啓発事務所 077-548-7751",url:"https://koho-otsu.jp/202612-info-26120022/"},
+    {t:"出会いのボランティアカフェ",c:"ev-amber",cat:"地域・まちづくり",date:"12月8日（火）",time:"15:00〜",loc:"膳所公民館",note:"要申込（12/10は和邇コミュニティセンターで開催）。問合：市社会福祉協議会 077-526-5336",url:"https://koho-otsu.jp/202612-messageboard/"},
+    {t:"なかよしひろば（0〜2歳児）クリスマスの飾りを作ろう",c:"ev-yochien",cat:"志賀幼稚園",date:"12月8日（火）",time:"10:00〜11:20",loc:"志賀幼稚園",note:"0〜2歳児対象・親子の遊び場",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"},
+    {t:"いきいきライフセミナー",c:"ev-teal",cat:"健康体操・講座",date:"12月8日（火）",loc:"大津市役所 新館7階大会議室",url:"https://otsu-event.site/events/01M5BEXT7A5MG7H0Z9F74FRZTK"},
+    {t:"こども発達相談センター講座「幼児期に大切にしたい身体づくり」",c:"ev-green",cat:"子育て・健康",date:"12月8日（火）",loc:"明日都浜大津1階 保健所大会議室",url:"https://otsu-event.site/events/01KT5GEF44YGG1RBR0YAPZZR8H"},
+    {t:"石山寺 仏名会（3日目/3日間）",c:"ev-blue",cat:"文化・観光",date:"12月6日（日）〜8日（火）",loc:"石山寺 本堂",url:"https://www.ishiyamadera.or.jp/guide/event/butsumyoe"}
+  ],
+  "0-9":[
     {t:"科学館 星空観望会「冬の大三角とすばる」 申込開始",c:"ev-green",cat:"子育て・健康",date:"12月9日（水）",time:"9:00〜",loc:"（開催：1月9日（土）生涯学習センター）",note:"小学生以上（保護者同伴）先着60人・無料。電子申請サービスで",url:"https://koho-otsu.jp/202612-info-26120023/"},
     {t:"障害者週間 バリアフリーシネマサロン『九十歳。何がめでたい』",c:"ev-blue",cat:"文化・観光",date:"12月9日（水）",time:"14:00〜",loc:"大津市立図書館（浜大津）3階 視聴覚ホール",note:"バリアフリー字幕・音声ガイド付き（約99分）。定員60人（上映30分前から整理券）",url:"https://otsu-event.site/events/01M86QX61JGPB6ZHJ0EYGD35A4"},
     {t:"ごぼう先生のいきいき椅子体操",c:"ev-teal",cat:"健康体操・講座",date:"12月9日（水）",time:"10:00〜11:00",loc:"滋賀コミュニティセンター 3階大会議室",note:"運動できる服装で。問合せ 077-526-8585",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
     {t:"市民病院 市民公開講座「ACPがつなぐ医療とくらし」",c:"ev-teal",cat:"健康体操・講座",date:"12月9日（水）",loc:"市立大津市民病院",url:"https://otsu-event.site/events/01M5ZFSZ0PXEEVPAH6CMAPR2VE"},
     {t:"男性介護者のつどい",c:"ev-teal",cat:"健康体操・講座",date:"12月9日（水）",loc:"明日都浜大津4階 ふれあいプラザ",url:"https://otsu-event.site/events/01M5ZFKWKTFBF3SW65E6P3DR5S"},
     {t:"離乳食教室（7〜9ヶ月）",c:"ev-green",cat:"子育て・健康",date:"12月9日（水）",time:"10:30〜",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"子育て相談「発達や成長について」",c:"ev-green",cat:"子育て・健康",date:"12月9日（水）",time:"13:30〜16:00",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+    {t:"子育て相談「発達や成長について」",c:"ev-green",cat:"子育て・健康",date:"12月9日（水）",time:"13:30〜16:00",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
   ],
-  "1-10":[
+  "0-10":[
     {t:"大津公民館 シニア向けスマホ教室",c:"ev-teal",cat:"健康体操・講座",date:"12月10日（木）",time:"10:00〜17:00（1枠30分）",loc:"大津公民館",note:"60歳以上、1枠1人、500円。電話か直接 077-526-2666",url:"https://koho-otsu.jp/202612-info-26120014/"},
     {t:"ゾンタクラブ チャリティバザー",c:"ev-amber",cat:"地域・まちづくり",date:"12月10日（木）",time:"14:00〜17:00",loc:"琵琶湖ホテル",note:"問合：ゾンタクラブ 090-1449-7684",url:"https://koho-otsu.jp/202612-messageboard/"},
     {t:"西教寺 紅葉 最終日（11/1〜）",c:"ev-blue",cat:"文化・観光",date:"11月1日〜12月10日",loc:"西教寺",url:"https://otsu-event.site/"},
@@ -531,9 +300,14 @@ const EVENTS={
     {t:"未来のわたし応援レッスン",c:"ev-amber",cat:"地域・まちづくり",date:"12月10日（木）",loc:"明日都浜大津1階 市民活動センター",note:"無料",url:"https://otsu-event.site/events/01M4V2SFDSZ4G9H2DDNW8Z66WP"},
     {t:"大津市人権講座「自分らしく生きるヒント」（2日目/2日間）",c:"ev-teal",cat:"健康体操・講座",date:"11月16日・12月10日",loc:"大津市役所 新館7階大会議室",note:"専門家や落語家から楽しく学ぶ",url:"https://otsu-event.site/events/01M5ZCH47FAB0KC18ZADXM81DE"},
     {t:"プチ保健講座「年末年始の子どもの防災」",c:"ev-green",cat:"子育て・健康",date:"12月10日（木）",time:"11:10〜・14:10〜",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"育ち合い広場「ゆめそだち」 申込開始（〜12/18）",c:"ev-green",cat:"子育て・健康",date:"12月10日（木）〜18日（金）",loc:"大津市子育てひろばゆめっこ",note:"令和7年10月〜令和8年1月生まれの子と保護者・定員17組程度。申込12/10〜12/18（来館または電話077-528-2525）、多数時抽選",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+    {t:"育ち合い広場「ゆめそだち」 申込開始（〜12/18）",c:"ev-green",cat:"子育て・健康",date:"12月10日（木）〜18日（金）",loc:"大津市子育てひろばゆめっこ",note:"令和7年10月〜令和8年1月生まれの子と保護者・定員17組程度。申込12/10〜12/18（来館または電話077-528-2525）、多数時抽選",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
   ],
-  "1-12":[
+  "0-11":[
+    {t:"あかちゃんとおでかけ（1日目/2日間）",c:"ev-green",cat:"子育て・健康",date:"12月11日・18日",time:"10:30〜11:30",loc:"大津市子育てひろばゆめっこ",note:"第1子と保護者（0〜3か月）・定員8組。要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+    {t:"子育て相談「母と子の健康について」",c:"ev-green",cat:"子育て・健康",date:"12月11日（金）",time:"13:30〜15:00",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+    {t:"ととけっこおはなし会",c:"ev-green",cat:"子育て・健康",date:"12月11日（金）",time:"10:30〜",loc:"大津市立図書館（浜大津）",note:"乳幼児と保護者",url:"https://www.library.otsu.shiga.jp/"}
+  ],
+  "0-12":[
     {t:"生涯学習センター チャオとあそぼう",c:"ev-green",cat:"子育て・健康",date:"12月12日（土）",loc:"大津市生涯学習センター",url:"https://otsu-event.site/events/01M5ZFHWX0M6Q2F7435K4GQMFA"},
     {t:"日吉台合唱団 コンサート",c:"ev-blue",cat:"文化・観光",date:"12月12日（土）",loc:"日吉台公民館",note:"みんなの伝言板（11月号）より",url:"https://otsu-event.site/events/01M5ZGKZ3X35B2JF90RS6WY6Y3"},
     {t:"クリスマスキーホルダー作り（1日目/2日間）",c:"ev-otsukan",cat:"びわ湖大津館",date:"12月12日（土）・13日（日）",time:"11:00〜15:00",loc:"びわ湖大津館",note:"キャンディ型ケースにビーズやパーツを入れてキーホルダー作り",url:"https://www.biwako-otsukan.jp/event.php"},
@@ -545,9 +319,9 @@ const EVENTS={
     {t:"共生のまち演劇プロジェクト（1日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"12月12日（土）",loc:"スカイプラザ浜大津",note:"大津市後援事業",url:"https://otsu-event.site/events/01KZ00C0X4BAH6JGBDP3FT2NRG"},
     {t:"京大合唱団 第97回定期演奏会",c:"ev-blue",cat:"文化・観光",date:"12月12日（土）",loc:"大津市民会館",note:"大津市後援事業",url:"https://otsu-event.site/events/01KZ00C1RF0DHBCN9PN3TAA6M2"},
     {t:"離乳食教室（4〜6ヶ月）",c:"ev-green",cat:"子育て・健康",date:"12月12日（土）",time:"10:30〜",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"図書館 子ども映画会",c:"ev-green",cat:"子育て・健康",date:"12月12日（土）",time:"10:30〜",loc:"大津市立図書館（浜大津）",url:"https://www.library.otsu.shiga.jp/"},
+    {t:"図書館 子ども映画会",c:"ev-green",cat:"子育て・健康",date:"12月12日（土）",time:"10:30〜",loc:"大津市立図書館（浜大津）",url:"https://www.library.otsu.shiga.jp/"}
   ],
-  "1-13":[
+  "0-13":[
     {t:"図書館 シネマサロン（12月）（1日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"12月13日（日）・16日（水）",time:"10:30〜",loc:"大津市立図書館（浜大津）3階 視聴覚ホール",note:"比叡山のドキュメンタリー『阿闍梨…山の道』（約56分）。定員60人",url:"https://otsu-event.site/events/01M86QX61JSBHFRYN2JF96W5TG"},
     {t:"青木亨治先生の「つるバラの誘引と冬季剪定」",c:"ev-otsukan",cat:"びわ湖大津館",date:"12月13日（日）",time:"10:30〜12:00",loc:"びわ湖大津館",note:"大人20人、2,000円。予約制 077-511-4187",url:"https://www.biwako-otsukan.jp/event.php"},
     {t:"クリスマスキーホルダー作り（2日目/2日間）",c:"ev-otsukan",cat:"びわ湖大津館",date:"12月12日（土）・13日（日）",time:"11:00〜15:00",loc:"びわ湖大津館",note:"キャンディ型ケースにビーズやパーツを入れてキーホルダー作り",url:"https://www.biwako-otsukan.jp/event.php"},
@@ -564,14 +338,38 @@ const EVENTS={
     {t:"大津絵ワークショップ 大津絵のカレンダーを作る",c:"ev-blue",cat:"文化・観光",date:"12月13日（日）",loc:"大津市歴史博物館",url:"https://otsu-event.site/events/01M26SX89Q6NRN5QC5ECT8A3XY"},
     {t:"冬の音楽会2026",c:"ev-blue",cat:"文化・観光",date:"12月13日（日）",loc:"大津市生涯学習センター",note:"大津市後援事業。レークサイドウインドオーケストラ",url:"https://otsu-event.site/events/01M7MMBXP38D7ZQ82S711WWFDT"},
     {t:"としょかんクリスマスおはなし会Q＋ちょこっと工作会",c:"ev-green",cat:"子育て・健康",date:"12月13日（日）",time:"14:00〜",loc:"大津市立図書館（浜大津）",url:"https://www.library.otsu.shiga.jp/"},
+    {t:"ブランチ大津京 ラグビー体験会",c:"ev-coral",cat:"ブランチ大津京",time:"11:00〜15:30",loc:"ブランチパーク",note:"参加費無料。タグラグビー・ゴールキック・パスターゲット、日本代表ジャージで記念撮影",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=5947",date:"12月13日（日）"},
+    {t:"親子でワクワク♪音楽にのってクリスマスの世界へ！",c:"ev-coral",cat:"ブランチ大津京",time:"10:15〜10:50",loc:"ブランチ大津京 ハッシュタグ大津京シェアスペース",note:"1〜4歳の親子。定員10組・事前予約制。参加費500円/1家族",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=8380",date:"12月13日（日）"}
   ],
-  "1-15":[
+  "0-14":[
+    {t:"わくわくひろば（2・3歳児）紙粘土スライムで遊ぼう",c:"ev-yochien",cat:"志賀幼稚園",date:"12月14日（月）",time:"9:30〜11:00",loc:"志賀幼稚園",note:"2・3歳児親子通園事業。持ち物：上靴・水筒・タオル・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"},
+    {t:"災害支援市民ネットワークしが 第3回研究会「災害時における障害者・障害児支援」",c:"ev-amber",cat:"地域・まちづくり",loc:"大津市市民活動センター 大会議室（明日都浜大津）",url:"https://otsu-event.site/events/01M8J72NAG5CTZFKQCM35RTZ2T",date:"12月14日（月）"}
+  ],
+  "0-15":[
     {t:"KEIBUN 最終日（9/1〜）",c:"ev-blue",cat:"文化・観光",date:"9月1日〜12月15日",loc:"大津市内",url:"https://otsu-event.site/"},
     {t:"なかよしひろばミニ（0〜1歳）",c:"ev-yochien",cat:"志賀幼稚園",date:"12月15日（火）",time:"10:00〜11:20",loc:"志賀幼稚園",note:"0歳〜1歳誕生日までの子どもと保護者。持ち物：飲み物・タオル・着替え・オムツ",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"},
     {t:"大津なぎさウオーク（正月準備に忙しい師走の街）",c:"ev-teal",cat:"健康体操・講座",date:"12月15日（火）",loc:"JR大津駅集合",url:"https://otsu-event.site/events/01M5RAJ18QQJCF57NM1A716G59"},
     {t:"3R教室「着物で作るロングチュニック」",c:"ev-teal",cat:"健康体操・講座",date:"12月15日（火）",time:"9:30〜15:30",loc:"大津市環境美化センター",note:"料金500円、各先着15人。電話申込（11/10から受付中）：大津環境テクノロジー啓発事務所 077-548-7751",url:"https://koho-otsu.jp/202611-info-26110022/"}
   ],
-  "1-19":[
+  "0-16":[
+    {t:"図書館 シネマサロン（12月）（2日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"12月13日（日）・16日（水）",time:"14:00〜",loc:"大津市立図書館（浜大津）3階 視聴覚ホール",note:"比叡山のドキュメンタリー『阿闍梨…山の道』（約56分）。定員60人",url:"https://otsu-event.site/events/01M86QX61JSBHFRYN2JF96W5TG"},
+    {t:"おしゃべり場「きょうだい育児について話そう」",c:"ev-green",cat:"子育て・健康",date:"12月16日（水）",time:"10:00〜11:00",loc:"大津市子育てひろばゆめっこ",note:"就学前の子の保護者・定員8組。要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+    {t:"家族もぐもぐクッキング「初めてのクッキング（さつま芋の茶巾しぼり・さつま芋もち）」",c:"ev-green",cat:"子育て・健康",date:"12月16日（水）",time:"10:00〜11:00",loc:"大津市子育てひろばゆめっこ",note:"1歳〜2歳未満の子と保護者・定員6組。参加費100円/人。要申込（11/25〜）",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+    {t:"おしゃべりコーナーふらっと",c:"ev-green",cat:"子育て・健康",date:"12月16日（水）",time:"13:30〜14:30",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+    {t:"子育て講座『親子コンサート おひさま楽団』（皇子が丘保育園）",c:"ev-green",cat:"子育て・健康",date:"12月16日（水）",time:"10:00〜",loc:"皇子が丘保育園",url:"https://otsu-city.mamafre.jp/event/"},
+    {t:"スマイルボッチャ大会 申込開始（〜1/8）",c:"ev-amber",cat:"地域・まちづくり",loc:"（開催：1月24日（日）10:00〜13:00 皇子が丘公園体育館）",note:"1チーム3名・先着20チーム。メール・郵送・電話で大津市スポーツ推進委員協議会事務局へ 077-528-2637",url:"https://otsu-event.site/events/01M8RR6J0C2JTZGG7W7VJ37FX2",date:"12月16日（水）"}
+  ],
+  "0-17":[
+    {t:"スマイル体操 無料体験会（60歳以上限定）",c:"ev-teal",cat:"健康体操・講座",date:"12月17日（木）",time:"1部10:00〜10:45／2部11:00〜11:45",loc:"滋賀コミュニティセンター 3階大会議室",note:"定員30名。講師：岡野祐太さん（パーソナルトレーナー）。問合せ 077-526-8585",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
+    {t:"認知症サポーター養成講座（1/20 滋賀市民センター） 申込開始",c:"ev-teal",cat:"健康体操・講座",date:"12月17日（木）",time:"10:00〜",loc:"電話・FAX・メール",note:"定員30人。認知症施策推進室 077-528-2741",url:"https://koho-otsu.jp/202612-info-26120032/"}
+  ],
+  "0-18":[
+    {t:"大津公民館 お正月のフラワーアレンジメント（1日目/2日間）",c:"ev-teal",cat:"健康体操・講座",date:"12月18日（金）・19日（土）",time:"13:00〜15:00",loc:"大津公民館",note:"各日先着10人、2,800円。電話か直接 077-526-2666",url:"https://koho-otsu.jp/202612-info-26120014/"},
+    {t:"石山寺 終い牛玉さん（門前市）",c:"ev-blue",cat:"文化・観光",date:"12月18日（金）",loc:"石山寺門前",note:"年最後の門前市。懐古品・骨董・野菜など。無料",url:"https://otsu-event.site/events/01M742NBSNFZ8H70704Z8JBGKA"},
+    {t:"大津祭と能面・伊庭能面巧連展（1日目/3日間）",c:"ev-blue",cat:"文化・観光",date:"12月18日（金）",loc:"旧大津公会堂",note:"大津市後援事業",url:"https://otsu-event.site/events/01M3X3KXR5TJAC7DXZTSE0X3NS"},
+    {t:"あかちゃんとおでかけ（2日目/2日間）",c:"ev-green",cat:"子育て・健康",date:"12月11日・18日",time:"10:30〜11:30",loc:"大津市子育てひろばゆめっこ",note:"第1子と保護者（0〜3か月）・定員8組。要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
+  ],
+  "0-19":[
     {t:"めざせ！音楽プロデューサー（第1回/全3回）",c:"ev-blue",cat:"文化・観光",date:"12月19日（土）・1月16日（土）・30日（土）",time:"14:00〜16:00",loc:"大津市民会館",note:"小学3年生〜25歳 10人、1,000円。電話か直接 077-525-1234",url:"https://koho-otsu.jp/202612-info-26120005/"},
     {t:"大津公民館 お正月のフラワーアレンジメント（2日目/2日間）",c:"ev-teal",cat:"健康体操・講座",date:"12月18日（金）・19日（土）",time:"13:00〜15:00",loc:"大津公民館",note:"各日先着10人、2,800円。電話か直接 077-526-2666",url:"https://koho-otsu.jp/202612-info-26120014/"},
     {t:"近江神宮 マルシェ\"S\"（1日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"12月19日・20日",loc:"近江神宮（大津市神宮町1-1）",note:"参道の両側に店舗が並ぶマルシェ",url:"https://otsu-event.site/events/01KREZ3CY9BQK43C915M63B28C"},
@@ -584,8 +382,9 @@ const EVENTS={
     {t:"みんなでうたおうワークショップ（大津児童合唱団）",c:"ev-purple",cat:"リズム・習い事",date:"12月19日（土）",time:"13:30〜",loc:"大津公民館",note:"年長児〜小学3年生対象。料金1,000円・要申込。11〜3月の第3土曜（11月は第4土曜）開催、本番は3/28。問合：大津児童合唱団 090-9270-1557",url:"https://koho-otsu.jp/202611-messageboard/"},
     {t:"おとうさんあつまれ！",c:"ev-green",cat:"子育て・健康",date:"12月19日（土）",time:"10:00〜11:00",loc:"大津市子育てひろばゆめっこ",note:"就学前の子と父親。申込不要",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
     {t:"まめまめわらべうたおはなし会",c:"ev-green",cat:"子育て・健康",date:"12月19日（土）",time:"10:30〜",loc:"大津市立図書館（浜大津）",note:"乳幼児と保護者",url:"https://www.library.otsu.shiga.jp/"},
+    {t:"いっしょに考えよう！ポイ捨て・不法投棄ゼロ対策2026",c:"ev-amber",cat:"地域・まちづくり",loc:"滋賀県坂本職員住宅1階集会室（比叡辻）",note:"無料。講演と現地でのごみ拾い体験。主催：新大宮川を美しくする会",url:"https://otsu-event.site/events/01M8NZW32QHZD8H169FDJSKTXN",date:"12月19日（土）"}
   ],
-  "1-20":[
+  "0-20":[
     {t:"親子ふれあい事業 しめ縄作り",c:"ev-amber",cat:"地域・まちづくり",date:"12月20日（日）",time:"9:30〜12:00ごろ",loc:"滋賀市民センター北側駐車場（雨天は1階和室）",note:"親子15組（先着順）・無料。持ち物：軍手・花・飲み物・飾りなど。申込：FAX 077-526-8585 または二次元コード（問合 090-8984-7604 北林）",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
     {t:"アンデルセン童話の世界と絵本の楽しみ",c:"ev-green",cat:"子育て・健康",date:"12月20日（日）",time:"14:00〜15:00（受付13:30）",loc:"大津市立図書館（浜大津）",note:"外国絵本の読み聞かせの会。当日先着60人",url:"https://koho-otsu.jp/202612-info-26120016/"},
     {t:"大津公民館 親子でクリスマスのアイシングクッキー",c:"ev-green",cat:"子育て・健康",date:"12月20日（日）",time:"13:00〜14:30",loc:"大津公民館 調理実習室",note:"小・中学生と保護者 先着12組、2,200円/組。電話か直接 077-526-2666",url:"https://koho-otsu.jp/202612-info-26120014/"},
@@ -601,26 +400,51 @@ const EVENTS={
     {t:"第5回 らくらくクリスマスコンサート",c:"ev-coral",cat:"ブランチ大津京",date:"12月20日（日）",loc:"ブランチ大津京 さんかく広場",note:"大津市後援事業。ういんどあんさんぶる樂楽",url:"https://otsu-event.site/events/01M7MMBXW14R2XDJ6BPM56436R"},
     {t:"百町保護猫譲渡会＆マルシェ",c:"ev-amber",cat:"地域・まちづくり",date:"12月20日（日）",loc:"ギャラリーQ（中央1丁目）",note:"主催：真野北アニマルレスキュー",url:"https://otsu-event.site/events/01M7M8E0F6QYTFD7YA8V9WE7TH"},
     {t:"ふしぎ散策 〜pook 不思議をめぐるデジタルアート展〜 最終日（10/28〜）",c:"ev-coral",cat:"ブランチ大津京",date:"10月28日〜12月20日",loc:"ブランチ大津京 カプリチョーザ前特設会場",note:"pookによる体験型デジタルアート（7作品）。子どもから大人まで",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=8243"},
+    {t:"こどもワークショップ あそびにっく【12月】",c:"ev-coral",cat:"ブランチ大津京",date:"12月5日（土）・20日（日）",time:"11:00〜15:00（受付10:30〜）",loc:"ブランチ大津京 2階ニトリ横",note:"12/20：ほんもののコニファーでクリスマスツリー（2才〜）・ミニクリスマスリース（3才〜）各30名。公式LINE登録等の参加条件あり",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=2829"},
+    {t:"三井寺つながるオーガニックマーケット（OGM）12月",c:"ev-amber",cat:"地域・まちづくり",loc:"三井寺 千団子社前広場",note:"クリスマス・お正月の買い物、大抽選会あり",url:"https://otsu-event.site/events/01M8NJ20BGPXCANYRK36AZKY2X",date:"12月20日（日）"}
   ],
-  "1-23":[
+  "0-21":[
+    {t:"離乳食教室（4〜6ヶ月）",c:"ev-green",cat:"子育て・健康",date:"12月21日（月）",time:"10:00〜",loc:"大津市総合保健センター（明日都浜大津）",note:"4〜6カ月児。市ホームページで申込",url:"https://koho-otsu.jp/202611-info-26110043/"},
+    {t:"わくわくひろば（2・3歳児）クリスマスの飾りを作ろう",c:"ev-yochien",cat:"志賀幼稚園",date:"12月21日（月）",time:"9:30〜11:00",loc:"志賀幼稚園",note:"2・3歳児親子通園事業。持ち物：上靴・水筒・タオル・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"}
+  ],
+  "0-22":[
+    {t:"離乳食教室（7〜9ヶ月）",c:"ev-green",cat:"子育て・健康",date:"12月22日（火）",time:"10:00〜",loc:"大津市総合保健センター（明日都浜大津）",note:"7〜9カ月児。市ホームページで申込",url:"https://koho-otsu.jp/202611-info-26110043/"},
+    {t:"子育て相談「子育てについて」",c:"ev-green",cat:"子育て・健康",date:"12月22日（火）",time:"9:00〜16:00",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+    {t:"あかちゃんとあそぼう（4〜6ヶ月）",c:"ev-green",cat:"子育て・健康",date:"12月22日（火）",time:"10:00〜",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
+  ],
+  "0-23":[
     {t:"ごぼう先生のいきいき椅子体操",c:"ev-teal",cat:"健康体操・講座",date:"12月23日（水）",time:"10:00〜11:00",loc:"滋賀コミュニティセンター 3階大会議室",note:"運動できる服装で。問合せ 077-526-8585",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"あかちゃんとあそぼう（7〜10ヶ月）",c:"ev-green",cat:"子育て・健康",date:"12月23日（水）",time:"10:00〜",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+    {t:"あかちゃんとあそぼう（7〜10ヶ月）",c:"ev-green",cat:"子育て・健康",date:"12月23日（水）",time:"10:00〜",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
   ],
-  "1-27":[
+  "0-24":[
+    {t:"クリスマスロビーコンサート",c:"ev-otsukan",cat:"びわ湖大津館",date:"12月24日（木）",time:"18:00〜／19:00〜（各30分程度）",loc:"びわ湖大津館 ロビー",note:"どなたでも自由に鑑賞可",url:"https://www.biwako-otsukan.jp/event.php"},
+    {t:"リフレッシュ講座「自分の時間を楽しむ会」",c:"ev-green",cat:"子育て・健康",date:"12月24日（木）",time:"10:00〜11:00",loc:"大津市子育てひろばゆめっこ",note:"就学前の子の保護者・定員10名。託児あり。要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
+  ],
+  "0-25":[
+    {t:"離乳食教室（1月分） 申込開始",c:"ev-green",cat:"子育て・健康",date:"12月25日（金）",loc:"市ホームページで申込",note:"1/22（4〜6カ月児）・1/25（7〜9カ月児）総合保健センター",url:"https://koho-otsu.jp/202612-info-26120031/"},
+    {t:"大津市科学館 IFクラス 特殊ガラスの工場を見てみよう",c:"ev-green",cat:"子育て・健康",date:"12月25日（金）",loc:"日本電気硝子 本社・大津事業場",note:"無料",url:"https://otsu-event.site/events/01M55V1AXD8HVP4BXGRKXG0NDS"}
+  ],
+  "0-26":[
+    {t:"生涯学習センター 子ども映画会",c:"ev-green",cat:"子育て・健康",date:"12月26日（土）",time:"13:00〜／15:00〜",loc:"大津市生涯学習センター",note:"中学生以下（小学生以下は保護者同伴）各回先着80人・無料",url:"https://koho-otsu.jp/202612-info-26120026/"},
+    {t:"お正月のフラワーアレンジ教室",c:"ev-otsukan",cat:"びわ湖大津館",date:"12月26日（土）",time:"10:30〜12:00",loc:"びわ湖大津館",note:"講師：ストロベリーフィールズ いとうじゅんこ先生。20人、3,600円。予約制 077-511-4187",url:"https://www.biwako-otsukan.jp/event.php"},
+    {t:"新しい琵琶湖文化館フォーラムVI",c:"ev-blue",cat:"文化・観光",date:"12月26日（土）",loc:"大津市民会館",note:"大津市後援事業",url:"https://otsu-event.site/events/01M4V20RDYXB75ZJ3ZSKQ5HTYA"},
+    {t:"としょかんおはなし会",c:"ev-green",cat:"子育て・健康",date:"12月26日（土）",time:"14:00〜",loc:"大津市立図書館（浜大津）",note:"幼児・児童と保護者",url:"https://www.library.otsu.shiga.jp/"}
+  ],
+  "0-27":[
     {t:"年の暮れギターコンサート",c:"ev-blue",cat:"文化・観光",date:"12月27日（日）",time:"14:00〜15:00（受付13:30）",loc:"大津市立図書館（浜大津）",note:"当日先着60人",url:"https://koho-otsu.jp/202612-info-26120016/"},
     {t:"お芋マニア 最終日（11/27〜）",c:"ev-coral",cat:"ブランチ大津京",date:"11月27日〜12月27日",loc:"ブランチ大津京",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
     {t:"京都フィロムジカ管弦楽団 第58回定期演奏会",c:"ev-blue",cat:"文化・観光",date:"12月27日（日）",loc:"大津市民会館 大ホール",url:"https://otsu-event.site/events/01M58YBJZF27795W6QH6TSYG92"},
-    {t:"ととけっこおはなし会",c:"ev-green",cat:"子育て・健康",date:"12月27日（日）",time:"10:30〜",loc:"大津市立図書館（浜大津）",note:"乳幼児と保護者",url:"https://www.library.otsu.shiga.jp/"},
+    {t:"ととけっこおはなし会",c:"ev-green",cat:"子育て・健康",date:"12月27日（日）",time:"10:30〜",loc:"大津市立図書館（浜大津）",note:"乳幼児と保護者",url:"https://www.library.otsu.shiga.jp/"}
   ],
-  "1-29":[
+  "0-29":[
     {t:"いも福亭 最終日（11/1〜）",c:"ev-coral",cat:"ブランチ大津京",date:"11月1日〜12月29日",loc:"ブランチ大津京",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"}
   ],
-  "1-31":[
+  "0-31":[
     {t:"西教寺 イクサガミ巨大像 最終日（2/25〜）",c:"ev-blue",cat:"文化・観光",date:"2月25日〜12月31日",loc:"西教寺",url:"https://otsu.or.jp/event"},
     {t:"鬼追い式・除夜の鐘",c:"ev-blue",cat:"文化・観光",date:"12月31日（木）",url:"https://otsu.or.jp/event"},
     {t:"修正会（比叡山延暦寺）",c:"ev-blue",cat:"文化・観光",date:"12月31日（木）",loc:"比叡山延暦寺",url:"https://otsu-event.site/events/01M67BF96JW7AZ6J87X66Q6KX7"}
   ],
-  "2-1":[
+  "1-1":[
     {t:"比叡山 初日の出",c:"ev-blue",cat:"文化・観光",date:"1月1日（金・祝）",loc:"比叡山",note:"大晦日は比叡山・奥比叡ドライブウェイが終夜営業（有料）",url:"https://otsu-event.site/events/01M7SH6RECWT2XV1SSAVJKHBM7"},
     {t:"滋賀ご当地キャラ印めぐり 開催中（〜2027/3/31）",c:"ev-blue",cat:"文化・観光",date:"10月4日〜2027年3月31日",loc:"大津駅観光案内所ほか",url:"https://otsu.or.jp/event"},
     {t:"埋蔵文化財センター ロビー展示「馬駆ける近江」 開催中（〜2027/2/10）",c:"ev-blue",cat:"文化・観光",date:"7月24日〜2027年2月10日",loc:"滋賀県埋蔵文化財センター",url:"https://otsu-event.site/"},
@@ -628,7 +452,16 @@ const EVENTS={
     {t:"埋蔵文化財みにみに展「大津むかし・むかーし」 開催中（〜2027/1/29）",c:"ev-blue",cat:"文化・観光",date:"11月10日〜2027年1月29日",loc:"埋蔵文化財調査センター・市役所1階市民ギャラリー",note:"無料",url:"https://otsu-event.site/events/01M5D8M8FFSQKXWA9VZTHTY6F4"},
     {t:"日吉大社 初詣（1日目/3日間）",c:"ev-blue",cat:"文化・観光",date:"1月1日・2日・3日",loc:"日吉大社",url:"https://otsu-event.site/events/01M67QZXT1XGGH3Q980R6094S3"}
   ],
-  "2-9":[
+  "1-2":[
+    {t:"日吉大社 初詣（2日目/3日間）",c:"ev-blue",cat:"文化・観光",date:"1月1日・2日・3日",loc:"日吉大社",url:"https://otsu-event.site/events/01M67QZXT1XGGH3Q980R6094S3"}
+  ],
+  "1-3":[
+    {t:"日吉大社 初詣（3日目/3日間）",c:"ev-blue",cat:"文化・観光",date:"1月1日・2日・3日",loc:"日吉大社",url:"https://otsu-event.site/events/01M67QZXT1XGGH3Q980R6094S3"}
+  ],
+  "1-6":[
+    {t:"歴博 第198回ミニ企画展「葉屋傳兵衛家文書を紐解く」 開幕（〜3/14）",c:"ev-blue",cat:"文化・観光",date:"2027年1月6日〜3月14日",loc:"大津市歴史博物館",url:"https://otsu-event.site/events/01KMPV5Z1BQ598DQ0KQPADDK1R"}
+  ],
+  "1-9":[
     {t:"3R教室「着物で作るすそタックパンツ」",c:"ev-teal",cat:"健康体操・講座",date:"1月9日（土）",time:"9:30〜15:30",loc:"大津市環境美化センター",note:"500円、先着15人。12/8 9時から電話：大津環境テクノロジー啓発事務所 077-548-7751",url:"https://koho-otsu.jp/202612-info-26120022/"},
     {t:"びわ湖大津館 イルミネーション「光が織りなす世界旅行」 開催中（〜1/31）",c:"ev-otsukan",cat:"びわ湖大津館",date:"12月5日（土）〜1月31日（日）",time:"17:00〜20:30（最終入場20:00）",loc:"びわ湖大津館 イングリッシュガーデン",note:"1月は土日祝のみ（1/9〜11・16・17・23・24・30・31）。高校生以上800円・小中学生400円",url:"https://koho-otsu.jp/202612-calendar/"},
     {t:"♻ 資源ごみ回収日",c:"ev-jichi",cat:"自治会回覧",date:"1月9日（土）",time:"9時までにごみ集積所へ",loc:"ごみ集積所（柳川北自治会）",note:"ゴミ集積所まで運べない場合は、8:30までに家の前に出しておいてください。役員が車で回収に回ります。【対象】雑誌・雑がみ・新聞・段ボール・アルミ缶・古布",url:"https://drive.google.com/file/d/1CpGC3o1Y9FWvOr4UaI2MciNqpGqdcV8Q/view?usp=drive_link"},
@@ -636,159 +469,137 @@ const EVENTS={
     {t:"新春公演 能『朝長』",c:"ev-blue",cat:"文化・観光",date:"1月9日（土）",loc:"大津市伝統芸能会館",url:"https://otsu-event.site/events/01M2TA8MS4NDYDFDP8XANTK71R"},
     {t:"大津市科学館 星空観望会（冬の大三角とすばる）",c:"ev-green",cat:"子育て・健康",date:"1月9日（土）",loc:"大津市科学館",note:"無料",url:"https://otsu-event.site/events/01M3X3JY87TVR24WYD3YEXSRK4"}
   ],
-  "2-10":[
+  "1-10":[
     {t:"令和9年 大津市消防出初式",c:"ev-amber",cat:"地域・まちづくり",date:"1月10日（日）",time:"11:20〜12:20",loc:"なぎさ公園 おまつり広場",note:"車両行進・消防音楽隊・一斉放水など。問合：消防総務課 077-525-9901",url:"https://koho-otsu.jp/202612-calendar/"},
     {t:"ブランチ手作りマルシェ（2日目/2日間）",c:"ev-coral",cat:"ブランチ大津京",date:"1月9日・10日",loc:"ブランチさんかく広場・近江神宮外苑公園",note:"毎月第2土曜と翌日曜開催（ページ記載のルールによる）",url:"https://www.branch-sc.com/otsukyo/shop/eventnews.jsp"},
     {t:"近江神宮 かるた祭（1日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"1月10日・11日",loc:"近江神宮・近江勧学館",url:"https://otsu-event.site/events/01M5E7B1Q8M99MKATXX0X21J8J"}
   ],
-  "2-11":[
+  "1-11":[
     {t:"近江神宮 かるた祭（2日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"1月10日・11日",loc:"近江神宮・近江勧学館",url:"https://otsu-event.site/events/01M5E7B1Q8M99MKATXX0X21J8J"}
   ],
-  "1-14":[
-    {t:"わくわくひろば（2・3歳児）紙粘土スライムで遊ぼう",c:"ev-yochien",cat:"志賀幼稚園",date:"12月14日（月）",time:"9:30〜11:00",loc:"志賀幼稚園",note:"2・3歳児親子通園事業。持ち物：上靴・水筒・タオル・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"}
-  ],
-  "1-21":[
-    {t:"離乳食教室（4〜6ヶ月）",c:"ev-green",cat:"子育て・健康",date:"12月21日（月）",time:"10:00〜",loc:"大津市総合保健センター（明日都浜大津）",note:"4〜6カ月児。市ホームページで申込",url:"https://koho-otsu.jp/202611-info-26110043/"},
-    {t:"わくわくひろば（2・3歳児）クリスマスの飾りを作ろう",c:"ev-yochien",cat:"志賀幼稚園",date:"12月21日（月）",time:"9:30〜11:00",loc:"志賀幼稚園",note:"2・3歳児親子通園事業。持ち物：上靴・水筒・タオル・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"}
-  ],
-  "2-18":[
-    {t:"石山寺 初牛玉さん（門前市）",c:"ev-blue",cat:"文化・観光",date:"1月18日（月）",loc:"石山寺門前",note:"一年最初の門前市。無料",url:"https://otsu-event.site/events/01M742NAK3YH2XNANRNMNJPWXD"},
-    {t:"わくわくひろば（2・3歳児）お正月遊びをしよう（コマを作ろう）",c:"ev-yochien",cat:"志賀幼稚園",date:"1月18日（月）",time:"9:30〜11:00",loc:"志賀幼稚園",note:"持ち物：上靴（保護者はスリッパでも可）・水筒・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"}
-  ],
-  "2-25":[
-    {t:"離乳食教室（7〜9ヶ月）",c:"ev-green",cat:"子育て・健康",date:"1月25日（月）",time:"10:00〜",loc:"大津市総合保健センター（明日都浜大津）",note:"12/25から市ホームページで申込",url:"https://koho-otsu.jp/202612-info-26120031/"},
-    {t:"わくわくひろば（2・3歳児）凧を作って遊ぼう",c:"ev-yochien",cat:"志賀幼稚園",date:"1月25日（月）",time:"9:30〜11:00",loc:"志賀幼稚園",note:"持ち物：上靴（保護者はスリッパでも可）・水筒・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"}
-  ],
-  "1-8":[
-    {t:"3R教室（1月分） 申込開始",c:"ev-teal",cat:"健康体操・講座",date:"12月8日（火）",time:"9:00〜",loc:"電話申込",note:"1/9すそタックパンツ・1/19コンパクトバッグ（環境美化センター）ほか。各500円・先着15人。大津環境テクノロジー啓発事務所 077-548-7751",url:"https://koho-otsu.jp/202612-info-26120022/"},
-    {t:"出会いのボランティアカフェ",c:"ev-amber",cat:"地域・まちづくり",date:"12月8日（火）",time:"15:00〜",loc:"膳所公民館",note:"要申込（12/10は和邇コミュニティセンターで開催）。問合：市社会福祉協議会 077-526-5336",url:"https://koho-otsu.jp/202612-messageboard/"},
-    {t:"なかよしひろば（0〜2歳児）クリスマスの飾りを作ろう",c:"ev-yochien",cat:"志賀幼稚園",date:"12月8日（火）",time:"10:00〜11:20",loc:"志賀幼稚園",note:"0〜2歳児対象・親子の遊び場",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"},
-    {t:"いきいきライフセミナー",c:"ev-teal",cat:"健康体操・講座",date:"12月8日（火）",loc:"大津市役所 新館7階大会議室",url:"https://otsu-event.site/events/01M5BEXT7A5MG7H0Z9F74FRZTK"},
-    {t:"こども発達相談センター講座「幼児期に大切にしたい身体づくり」",c:"ev-green",cat:"子育て・健康",date:"12月8日（火）",loc:"明日都浜大津1階 保健所大会議室",url:"https://otsu-event.site/events/01KT5GEF44YGG1RBR0YAPZZR8H"},
-    {t:"石山寺 仏名会（3日目/3日間）",c:"ev-blue",cat:"文化・観光",date:"12月6日（日）〜8日（火）",loc:"石山寺 本堂",url:"https://www.ishiyamadera.or.jp/guide/event/butsumyoe"},
-  ],
-  "2-12":[
+  "1-12":[
     {t:"なかよしひろば（0〜2歳児）お正月遊びをしよう コマを作って遊ぼう",c:"ev-yochien",cat:"志賀幼稚園",date:"1月12日（火）",time:"10:00〜11:20",loc:"志賀幼稚園",note:"持ち物：上靴・水筒・タオル・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"},
     {t:"こども発達相談センター保護者学習会「小学校生活を楽しくスタートするために」",c:"ev-green",cat:"子育て・健康",date:"1月12日（火）",loc:"明日都浜大津1階 保健所大会議室",url:"https://otsu-event.site/events/01KT5GEHQ5AX2WAECDWGSPQX5V"}
   ],
-  "2-19":[
-    {t:"3R教室「コンパクトバッグとL字ファスナーポーチ」",c:"ev-teal",cat:"健康体操・講座",date:"1月19日（火）",time:"9:30〜15:30",loc:"大津市環境美化センター",note:"500円、先着15人。12/8 9時から電話：大津環境テクノロジー啓発事務所 077-548-7751",url:"https://koho-otsu.jp/202612-info-26120022/"},
-    {t:"なかよしひろば（0〜2歳児）体を動かして遊ぼう",c:"ev-yochien",cat:"志賀幼稚園",date:"1月19日（火）",time:"10:00〜11:20",loc:"志賀幼稚園",note:"持ち物：上靴・水筒・タオル・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"}
+  "1-13":[
+    {t:"ごぼう先生のいきいき椅子体操",c:"ev-teal",cat:"健康体操・講座",date:"1月13日（水）",time:"10:00〜11:00",loc:"滋賀コミュニティセンター 3階大会議室",note:"運動できる服装で。問合せ 077-526-8585",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
+    {t:"マタニティサロン",c:"ev-green",cat:"子育て・健康",date:"1月13日（水）",time:"10:30〜12:30",loc:"明日都浜大津 乳幼児健診室",note:"市内在住で妊娠16〜37週未満の妊婦。市ホームページで申込",url:"https://koho-otsu.jp/202612-info-26120030/"}
   ],
-  "0-24":[
-    {t:"なかよしひろばミニ（0〜1歳）",c:"ev-yochien",cat:"志賀幼稚園",date:"11月24日（火）",time:"10:00〜11:20",loc:"志賀幼稚園",note:"0歳〜1歳誕生日までの子どもと保護者。持ち物：飲み物・タオル・着替え・オムツ",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"},
-    {t:"大津赤十字病院 肝臓病教室",c:"ev-teal",cat:"健康体操・講座",date:"11月24日（火）",loc:"大津赤十字病院",url:"https://otsu-event.site/events/01M347TZKNCP2PJJKY0XD48P4Q"},
-    {t:"石山寺 特別プログラム「和紗 2Daysライブ」（2日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"11月20日（金）・24日（火）",time:"18:30開演",loc:"石山寺 本堂",note:"あたら夜もみじ 特別プログラム。鑑賞無料（入山料別途）。出演：和紗、北小路直也、花田えみ",url:"https://www.ishiyamadera.or.jp/guide/event/atarayo"}
-  ],
-  "2-26":[
-    {t:"なかよしひろばミニ（0〜1歳）ほっとトーク",c:"ev-yochien",cat:"志賀幼稚園",date:"1月26日（火）",time:"10:00〜11:20",loc:"志賀幼稚園",note:"中すこやか保健師さんによる子育て相談・身長体重測定。0歳〜1歳誕生日までの子どもと保護者。持ち物：飲み物・タオル・着替え・オムツ",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"}
-  ],
-  "1-3":[
-    {t:"秋季特別展「百済寺と近江の仏教美術」鑑賞とお食事（ミホミュージアム バスツアー）",c:"ev-amber",cat:"地域・まちづくり",date:"12月3日（木）",time:"10:00集合〜14:50解散",loc:"集合・解散：石山駅3番バス乗り場",note:"60歳以上20名（先着順）、参加費4,700円（交通費・入館料・お弁当代）。11/13から受付中：滋賀コミュニティセンター 077-526-8585",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"虐待防止ファミリーケア研修",c:"ev-green",cat:"子育て・健康",date:"12月3日（木）",loc:"大津市役所 新館7階大会議室",note:"無料",url:"https://otsu-event.site/events/01M4V2SFDSTS7Q99V39CP3F6XS"},
-    {t:"認知症ファミリーケア研修",c:"ev-teal",cat:"健康体操・講座",date:"12月3日（木）",loc:"大津市役所 新館7階大会議室",url:"https://otsu-event.site/events/01M5ZFNZJ22KT1ZPZFW9FWXZ3J"},
-    {t:"離乳食教室（4〜6ヶ月）",c:"ev-green",cat:"子育て・健康",date:"12月3日（木）",time:"10:30〜",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-  ],
-  "1-25":[
-    {t:"離乳食教室（1月分） 申込開始",c:"ev-green",cat:"子育て・健康",date:"12月25日（金）",loc:"市ホームページで申込",note:"1/22（4〜6カ月児）・1/25（7〜9カ月児）総合保健センター",url:"https://koho-otsu.jp/202612-info-26120031/"},
-    {t:"大津市科学館 IFクラス 特殊ガラスの工場を見てみよう",c:"ev-green",cat:"子育て・健康",date:"12月25日（金）",loc:"日本電気硝子 本社・大津事業場",note:"無料",url:"https://otsu-event.site/events/01M55V1AXD8HVP4BXGRKXG0NDS"}
-  ],
-  "1-26":[
-    {t:"生涯学習センター 子ども映画会",c:"ev-green",cat:"子育て・健康",date:"12月26日（土）",time:"13:00〜／15:00〜",loc:"大津市生涯学習センター",note:"中学生以下（小学生以下は保護者同伴）各回先着80人・無料",url:"https://koho-otsu.jp/202612-info-26120026/"},
-    {t:"お正月のフラワーアレンジ教室",c:"ev-otsukan",cat:"びわ湖大津館",date:"12月26日（土）",time:"10:30〜12:00",loc:"びわ湖大津館",note:"講師：ストロベリーフィールズ いとうじゅんこ先生。20人、3,600円。予約制 077-511-4187",url:"https://www.biwako-otsukan.jp/event.php"},
-    {t:"新しい琵琶湖文化館フォーラムVI",c:"ev-blue",cat:"文化・観光",date:"12月26日（土）",loc:"大津市民会館",note:"大津市後援事業",url:"https://otsu-event.site/events/01M4V20RDYXB75ZJ3ZSKQ5HTYA"},
-    {t:"としょかんおはなし会",c:"ev-green",cat:"子育て・健康",date:"12月26日（土）",time:"14:00〜",loc:"大津市立図書館（浜大津）",note:"幼児・児童と保護者",url:"https://www.library.otsu.shiga.jp/"},
-  ],
-  "2-16":[
+  "1-16":[
     {t:"めざせ！音楽プロデューサー（第2回/全3回）",c:"ev-blue",cat:"文化・観光",date:"12月19日（土）・1月16日（土）・30日（土）",time:"14:00〜16:00",loc:"大津市民会館",note:"小学3年生〜25歳 10人、1,000円",url:"https://koho-otsu.jp/202612-info-26120005/"},
     {t:"歴博 古文書連続講座「江戸時代の大津町人の古文書を読む」（第1回/全3回）",c:"ev-blue",cat:"文化・観光",date:"1月16日（土）・23日（土）・30日（土）",time:"14:00〜15:30",loc:"大津市歴史博物館",note:"各日100人・500円。申込締切：①12/23 ②1/6 ③1/13（はがきかHP）",url:"https://koho-otsu.jp/202612-info-26120024/"},
     {t:"おおつ市民環境塾 講座10「家庭でできる温暖化防止 省エネ」",c:"ev-amber",cat:"地域・まちづくり",date:"1月16日（土）",loc:"明日都浜大津4F ふれあいプラザ視聴覚室",note:"無料",url:"https://otsu-event.site/events/01KYXDW0H612JYK6FYS05GEERT"},
     {t:"新春『桂吉弥 独演会』",c:"ev-blue",cat:"文化・観光",date:"1月16日（土）",loc:"伝統芸能会館",url:"https://otsu-event.site/events/01M49H8EQFXQPSB9D9XDCWDFQP"},
-    {t:"みんなでうたおうワークショップ（大津児童合唱団）",c:"ev-purple",cat:"リズム・習い事",date:"1月16日（土）",time:"13:30〜",loc:"大津公民館",note:"年長児〜小学3年生対象。料金1,000円・要申込。11〜3月の第3土曜（11月は第4土曜）開催、本番は3/28。問合：大津児童合唱団 090-9270-1557",url:"https://koho-otsu.jp/202611-messageboard/"}
+    {t:"みんなでうたおうワークショップ（大津児童合唱団）",c:"ev-purple",cat:"リズム・習い事",date:"1月16日（土）",time:"13:30〜",loc:"大津公民館",note:"年長児〜小学3年生対象。料金1,000円・要申込。11〜3月の第3土曜（11月は第4土曜）開催、本番は3/28。問合：大津児童合唱団 090-9270-1557",url:"https://koho-otsu.jp/202611-messageboard/"},
+    {t:"アーツ＆コミュニケーション・パフォーマンス〜女性と音楽 vol.1〜トークイベント",c:"ev-blue",cat:"文化・観光",time:"14:00〜15:40",loc:"旧大津公会堂ホール",note:"無料。主催：びわ湖芸術文化交流センター BiWACC",url:"https://otsu-event.site/events/01M7MMHKENJ15FZ03P8ABEQG5B",date:"1月16日（土）"}
   ],
-  "2-17":[
+  "1-17":[
     {t:"「大津の文学」連続講座 第2回《源氏供養》と《三井寺》",c:"ev-blue",cat:"文化・観光",date:"1月17日（日）",loc:"大津市歴史博物館",url:"https://otsu-event.site/events/01M26SX1FATDTJTZAKZTQBF5PQ"}
   ],
-  "2-23":[
+  "1-18":[
+    {t:"石山寺 初牛玉さん（門前市）",c:"ev-blue",cat:"文化・観光",date:"1月18日（月）",loc:"石山寺門前",note:"一年最初の門前市。無料",url:"https://otsu-event.site/events/01M742NAK3YH2XNANRNMNJPWXD"},
+    {t:"わくわくひろば（2・3歳児）お正月遊びをしよう（コマを作ろう）",c:"ev-yochien",cat:"志賀幼稚園",date:"1月18日（月）",time:"9:30〜11:00",loc:"志賀幼稚園",note:"持ち物：上靴（保護者はスリッパでも可）・水筒・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"}
+  ],
+  "1-19":[
+    {t:"3R教室「コンパクトバッグとL字ファスナーポーチ」",c:"ev-teal",cat:"健康体操・講座",date:"1月19日（火）",time:"9:30〜15:30",loc:"大津市環境美化センター",note:"500円、先着15人。12/8 9時から電話：大津環境テクノロジー啓発事務所 077-548-7751",url:"https://koho-otsu.jp/202612-info-26120022/"},
+    {t:"なかよしひろば（0〜2歳児）体を動かして遊ぼう",c:"ev-yochien",cat:"志賀幼稚園",date:"1月19日（火）",time:"10:00〜11:20",loc:"志賀幼稚園",note:"持ち物：上靴・水筒・タオル・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"}
+  ],
+  "1-20":[
+    {t:"市民公開講座 認知症サポーター養成講座",c:"ev-teal",cat:"健康体操・講座",date:"1月20日（水）",time:"14:00〜15:30",loc:"滋賀市民センター",note:"定員30人。12/17 10時から電話・FAX・メールで認知症施策推進室 077-528-2741",url:"https://koho-otsu.jp/202612-info-26120032/"},
+    {t:"育ち合い広場「ゆめそだち」（第1回/全4回）",c:"ev-green",cat:"子育て・健康",date:"1月20日〜2月10日（毎週水曜・全4回）",time:"10:00〜11:30",loc:"大津市子育てひろばゆめっこ",note:"令和7年10月〜令和8年1月生まれの子と保護者・定員17組程度。申込12/10〜12/18（来館または電話077-528-2525）、多数時抽選",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
+  ],
+  "1-22":[
+    {t:"離乳食教室（4〜6ヶ月）",c:"ev-green",cat:"子育て・健康",date:"1月22日（金）",time:"10:00〜",loc:"大津市総合保健センター（明日都浜大津）",note:"12/25から市ホームページで申込",url:"https://koho-otsu.jp/202612-info-26120031/"}
+  ],
+  "1-23":[
     {t:"歴博 古文書連続講座「江戸時代の大津町人の古文書を読む」（第2回/全3回）",c:"ev-blue",cat:"文化・観光",date:"1月16日（土）・23日（土）・30日（土）",time:"14:00〜15:30",loc:"大津市歴史博物館",note:"各日100人・500円",url:"https://koho-otsu.jp/202612-info-26120024/"},
     {t:"市民教養大学 GENKI LABO サイエンスライブ",c:"ev-green",cat:"子育て・健康",date:"1月23日（土）",loc:"大津市民会館 大ホール",url:"https://otsu-event.site/events/01M3DQTCRR6EVBN93P88SH1GDW"}
   ],
-  "2-24":[
+  "1-24":[
     {t:"マナちゃんセミナー「0歳からのお笑い〜よしもと芸人ノーサインさんとあそぼう〜」",c:"ev-green",cat:"子育て・健康",date:"1月24日（日）",time:"13:30〜15:00（開場13:00）",loc:"大津市生涯学習センター",note:"小学生以下と保護者 100人。1/20までに申込 077-527-0025",url:"https://koho-otsu.jp/202612-info-26120026/"},
     {t:"0歳からの・はじめてのオーケストラ〜ニューイヤースペシャルコンサート〜",c:"ev-green",cat:"子育て・健康",date:"1月24日（日）",time:"10:00開場＆楽器体験／10:30〜11:05コンサート",loc:"大津市民会館 小ホール",url:"https://otsu-event.site/events/01M7QKEG8RMERVKJBQN1PKSKZR"},
-    {t:"自然家族事業「里の日」稲わらで「むしろ」「なわ」をつくろう",c:"ev-green",cat:"子育て・健康",date:"1月24日（日）",loc:"明日都浜大津 ふれあいプラザ大会議室",note:"無料",url:"https://otsu-event.site/events/01KXS6CHG2MWDF11C0R4M6SAJR"}
+    {t:"自然家族事業「里の日」稲わらで「むしろ」「なわ」をつくろう",c:"ev-green",cat:"子育て・健康",date:"1月24日（日）",loc:"明日都浜大津 ふれあいプラザ大会議室",note:"無料",url:"https://otsu-event.site/events/01KXS6CHG2MWDF11C0R4M6SAJR"},
+    {t:"スマイルボッチャ（ニュースポーツ）大会",c:"ev-amber",cat:"地域・まちづくり",time:"10:00〜13:00",loc:"皇子が丘公園体育館",note:"1チーム3名・先着20チーム。申込12/16〜1/8（大津市スポーツ推進委員協議会事務局 077-528-2637）",url:"https://otsu-event.site/events/01M8RR6J0C2JTZGG7W7VJ37FX2",date:"1月24日（日）"},
+    {t:"マンション管理基礎セミナー",c:"ev-amber",cat:"地域・まちづくり",time:"13:00〜16:00",loc:"市役所新館7階大会議室",note:"パネルディスカッション13:00〜14:30、交流会14:30〜16:00。分譲マンション管理組合役員・区分所有者など、定員150人。問合：県住宅課 077-528-4235",url:"https://koho-otsu.jp/202612-info-26120021/",date:"1月24日（日）"}
   ],
-  "2-30":[
+  "1-25":[
+    {t:"離乳食教室（7〜9ヶ月）",c:"ev-green",cat:"子育て・健康",date:"1月25日（月）",time:"10:00〜",loc:"大津市総合保健センター（明日都浜大津）",note:"12/25から市ホームページで申込",url:"https://koho-otsu.jp/202612-info-26120031/"},
+    {t:"わくわくひろば（2・3歳児）凧を作って遊ぼう",c:"ev-yochien",cat:"志賀幼稚園",date:"1月25日（月）",time:"9:30〜11:00",loc:"志賀幼稚園",note:"持ち物：上靴（保護者はスリッパでも可）・水筒・帽子・着替え",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"}
+  ],
+  "1-26":[
+    {t:"なかよしひろばミニ（0〜1歳）ほっとトーク",c:"ev-yochien",cat:"志賀幼稚園",date:"1月26日（火）",time:"10:00〜11:20",loc:"志賀幼稚園",note:"中すこやか保健師さんによる子育て相談・身長体重測定。0歳〜1歳誕生日までの子どもと保護者。持ち物：飲み物・タオル・着替え・オムツ",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html"},
+    {t:"大津赤十字病院 肝臓病教室",c:"ev-teal",cat:"健康体操・講座",time:"15:00〜",loc:"大津赤十字病院",note:"問合：同病院経営企画課 077-522-4131",url:"https://koho-otsu.jp/202612-messageboard/",date:"1月26日（火）"}
+  ],
+  "1-27":[
+    {t:"ごぼう先生のいきいき椅子体操",c:"ev-teal",cat:"健康体操・講座",date:"1月27日（水）",time:"10:00〜11:00",loc:"滋賀コミュニティセンター 3階大会議室",note:"運動できる服装で。問合せ 077-526-8585",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
+    {t:"育ち合い広場「ゆめそだち」（第2回/全4回）",c:"ev-green",cat:"子育て・健康",date:"1月20日〜2月10日（毎週水曜・全4回）",time:"10:00〜11:30",loc:"大津市子育てひろばゆめっこ",note:"令和7年10月〜令和8年1月生まれの子と保護者・定員17組程度。申込12/10〜12/18（来館または電話077-528-2525）、多数時抽選",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
+  ],
+  "1-29":[
+    {t:"埋蔵文化財みにみに展「大津むかし・むかーし」 最終日（11/10〜）",c:"ev-blue",cat:"文化・観光",date:"11月10日〜2027年1月29日",loc:"埋蔵文化財調査センター・市役所1階市民ギャラリー",note:"無料",url:"https://otsu-event.site/events/01M5D8M8FFSQKXWA9VZTHTY6F4"}
+  ],
+  "1-30":[
     {t:"オニのぬり絵お面作り（1日目/2日間）",c:"ev-otsukan",cat:"びわ湖大津館",date:"1月30日（土）・31日（日）",time:"11:00〜15:00",loc:"びわ湖大津館",note:"節分用のオリジナルお面づくり",url:"https://www.biwako-otsukan.jp/event.php"},
     {t:"めざせ！音楽プロデューサー（第3回/全3回）",c:"ev-blue",cat:"文化・観光",date:"12月19日（土）・1月16日（土）・30日（土）",time:"14:00〜16:00",loc:"大津市民会館",note:"小学3年生〜25歳 10人、1,000円",url:"https://koho-otsu.jp/202612-info-26120005/"},
     {t:"歴博 古文書連続講座「江戸時代の大津町人の古文書を読む」（第3回/全3回）",c:"ev-blue",cat:"文化・観光",date:"1月16日（土）・23日（土）・30日（土）",time:"14:00〜15:30",loc:"大津市歴史博物館",note:"各日100人・500円",url:"https://koho-otsu.jp/202612-info-26120024/"},
     {t:"大津市科学館 科学教室",c:"ev-green",cat:"子育て・健康",date:"1月30日（土）",loc:"大津市科学館",url:"https://otsu-event.site/events/01M3X3K6B9E49PDVDM0TD7JG5B"}
   ],
-  "1-18":[
-    {t:"大津公民館 お正月のフラワーアレンジメント（1日目/2日間）",c:"ev-teal",cat:"健康体操・講座",date:"12月18日（金）・19日（土）",time:"13:00〜15:00",loc:"大津公民館",note:"各日先着10人、2,800円。電話か直接 077-526-2666",url:"https://koho-otsu.jp/202612-info-26120014/"},
-    {t:"石山寺 終い牛玉さん（門前市）",c:"ev-blue",cat:"文化・観光",date:"12月18日（金）",loc:"石山寺門前",note:"年最後の門前市。懐古品・骨董・野菜など。無料",url:"https://otsu-event.site/events/01M742NBSNFZ8H70704Z8JBGKA"},
-    {t:"大津祭と能面・伊庭能面巧連展（1日目/3日間）",c:"ev-blue",cat:"文化・観光",date:"12月18日（金）",loc:"旧大津公会堂",note:"大津市後援事業",url:"https://otsu-event.site/events/01M3X3KXR5TJAC7DXZTSE0X3NS"},
-    {t:"あかちゃんとおでかけ（2日目/2日間）",c:"ev-green",cat:"子育て・健康",date:"12月11日・18日",time:"10:30〜11:30",loc:"大津市子育てひろばゆめっこ",note:"第1子と保護者（0〜3か月）・定員8組。要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-  ],
-  "2-29":[
-    {t:"埋蔵文化財みにみに展「大津むかし・むかーし」 最終日（11/10〜）",c:"ev-blue",cat:"文化・観光",date:"11月10日〜2027年1月29日",loc:"埋蔵文化財調査センター・市役所1階市民ギャラリー",note:"無料",url:"https://otsu-event.site/events/01M5D8M8FFSQKXWA9VZTHTY6F4"}
-  ],
-  "2-6":[
-    {t:"歴博 第198回ミニ企画展「葉屋傳兵衛家文書を紐解く」 開幕（〜3/14）",c:"ev-blue",cat:"文化・観光",date:"2027年1月6日〜3月14日",loc:"大津市歴史博物館",url:"https://otsu-event.site/events/01KMPV5Z1BQ598DQ0KQPADDK1R"}
-  ],
-  "2-2":[
-    {t:"日吉大社 初詣（2日目/3日間）",c:"ev-blue",cat:"文化・観光",date:"1月1日・2日・3日",loc:"日吉大社",url:"https://otsu-event.site/events/01M67QZXT1XGGH3Q980R6094S3"}
-  ],
-  "2-3":[
-    {t:"日吉大社 初詣（3日目/3日間）",c:"ev-blue",cat:"文化・観光",date:"1月1日・2日・3日",loc:"日吉大社",url:"https://otsu-event.site/events/01M67QZXT1XGGH3Q980R6094S3"}
-  ],
-  "2-31":[
+  "1-31":[
     {t:"びわ湖大津館 イルミネーション「光が織りなす世界旅行」 最終日（12/5〜）",c:"ev-otsukan",cat:"びわ湖大津館",date:"12月5日（土）〜1月31日（日）",time:"17:00〜20:30（最終入場20:00）",loc:"びわ湖大津館 イングリッシュガーデン",note:"高校生以上800円・小中学生400円",url:"https://koho-otsu.jp/202612-calendar/"},
     {t:"オニのぬり絵お面作り（2日目/2日間）",c:"ev-otsukan",cat:"びわ湖大津館",date:"1月30日（土）・31日（日）",time:"11:00〜15:00",loc:"びわ湖大津館",note:"節分用のオリジナルお面づくり",url:"https://www.biwako-otsukan.jp/event.php"},
     {t:"町家で学ぶ「世界と大津のフ・シ・ギ」世界の絵本と絵本の作り方",c:"ev-amber",cat:"地域・まちづくり",date:"1月31日（日）",time:"10:00〜12:00",loc:"リュエルしなやか（中央1丁目）",note:"参加費 子ども1人500円（2人目300円、4回セット1,800円）。親子20組（小3以上）先着。問合：しなやかシニアの会 077-558-7233",url:"https://otsu-event.site/events/01M29CHW1VD2RYSGA5XVYS1YR8"}
   ],
-  "1-11":[
-    {t:"あかちゃんとおでかけ（1日目/2日間）",c:"ev-green",cat:"子育て・健康",date:"12月11日・18日",time:"10:30〜11:30",loc:"大津市子育てひろばゆめっこ",note:"第1子と保護者（0〜3か月）・定員8組。要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"子育て相談「母と子の健康について」",c:"ev-green",cat:"子育て・健康",date:"12月11日（金）",time:"13:30〜15:00",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"ととけっこおはなし会",c:"ev-green",cat:"子育て・健康",date:"12月11日（金）",time:"10:30〜",loc:"大津市立図書館（浜大津）",note:"乳幼児と保護者",url:"https://www.library.otsu.shiga.jp/"},
+  "2-1":[
+    {t:"滋賀ご当地キャラ印めぐり 開催中（〜2027/3/31）",c:"ev-blue",cat:"文化・観光",date:"10月4日〜2027年3月31日",loc:"大津駅観光案内所ほか",url:"https://otsu.or.jp/event"},
+    {t:"京阪電車ナゾ巡り 第6弾 開催中（〜2027/3/31）",c:"ev-blue",cat:"文化・観光",date:"6月27日〜2027年3月31日",loc:"京阪大津線沿線",url:"https://otsu-event.site/"},
+    {t:"歴博 第198回ミニ企画展「葉屋傳兵衛家文書を紐解く」 開催中（〜3/14）",c:"ev-blue",cat:"文化・観光",date:"2027年1月6日〜3月14日",loc:"大津市歴史博物館",url:"https://otsu-event.site/events/01KMPV5Z1BQ598DQ0KQPADDK1R"},
+    {t:"わくわくひろば（2・3歳児）",c:"ev-yochien",cat:"志賀幼稚園",time:"9:30〜11:00",loc:"志賀幼稚園",note:"2・3歳児対象・親子通園事業。持ち物：上靴（保護者はスリッパでも可）・水筒・帽子・着替え。内容は2月号のお知らせで確認",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html",date:"2月1日（月）"}
   ],
-  "1-16":[
-    {t:"図書館 シネマサロン（12月）（2日目/2日間）",c:"ev-blue",cat:"文化・観光",date:"12月13日（日）・16日（水）",time:"14:00〜",loc:"大津市立図書館（浜大津）3階 視聴覚ホール",note:"比叡山のドキュメンタリー『阿闍梨…山の道』（約56分）。定員60人",url:"https://otsu-event.site/events/01M86QX61JSBHFRYN2JF96W5TG"},
-    {t:"おしゃべり場「きょうだい育児について話そう」",c:"ev-green",cat:"子育て・健康",date:"12月16日（水）",time:"10:00〜11:00",loc:"大津市子育てひろばゆめっこ",note:"就学前の子の保護者・定員8組。要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"家族もぐもぐクッキング「初めてのクッキング（さつま芋の茶巾しぼり・さつま芋もち）」",c:"ev-green",cat:"子育て・健康",date:"12月16日（水）",time:"10:00〜11:00",loc:"大津市子育てひろばゆめっこ",note:"1歳〜2歳未満の子と保護者・定員6組。参加費100円/人。要申込（11/25〜）",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"おしゃべりコーナーふらっと",c:"ev-green",cat:"子育て・健康",date:"12月16日（水）",time:"13:30〜14:30",loc:"大津市子育てひろばゆめっこ",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"子育て講座『親子コンサート おひさま楽団』（皇子が丘保育園）",c:"ev-green",cat:"子育て・健康",date:"12月16日（水）",time:"10:00〜",loc:"皇子が丘保育園",url:"https://otsu-city.mamafre.jp/event/"},
+  "2-2":[
+    {t:"なかよしひろば（0〜2歳児）",c:"ev-yochien",cat:"志賀幼稚園",time:"10:00〜11:20",loc:"志賀幼稚園",note:"0〜2歳児対象・親子の遊び場。持ち物：上靴・水筒・タオル・帽子・着替え。内容は2月号のお知らせで確認",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html",date:"2月2日（火）"}
   ],
-  "1-22":[
-    {t:"離乳食教室（7〜9ヶ月）",c:"ev-green",cat:"子育て・健康",date:"12月22日（火）",time:"10:00〜",loc:"大津市総合保健センター（明日都浜大津）",note:"7〜9カ月児。市ホームページで申込",url:"https://koho-otsu.jp/202611-info-26110043/"},
-    {t:"子育て相談「子育てについて」",c:"ev-green",cat:"子育て・健康",date:"12月22日（火）",time:"9:00〜16:00",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
-    {t:"あかちゃんとあそぼう（4〜6ヶ月）",c:"ev-green",cat:"子育て・健康",date:"12月22日（火）",time:"10:00〜",loc:"大津市子育てひろばゆめっこ",note:"要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+  "2-3":[
+    {t:"育ち合い広場「ゆめそだち」（第3回/全4回）",c:"ev-green",cat:"子育て・健康",date:"1月20日〜2月10日（毎週水曜・全4回）",time:"10:00〜11:30",loc:"大津市子育てひろばゆめっこ",note:"令和7年10月〜令和8年1月生まれの子と保護者・定員17組程度。申込12/10〜12/18（来館または電話077-528-2525）、多数時抽選",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+    {t:"科学館 星空観望会【第7回】（火星） 申込開始",c:"ev-green",cat:"子育て・健康",time:"9:00〜",loc:"（開催：2月27日（土）18:30〜20:00 大津市科学館）",note:"小学生以上（小学生は保護者同伴）定員60名・無料。大津市電子申請サービスで",url:"https://otsu-event.site/events/01M3X3KET3ZF8320XFGBRDPFRV",date:"2月3日（水）"}
   ],
-  "1-24":[
-    {t:"クリスマスロビーコンサート",c:"ev-otsukan",cat:"びわ湖大津館",date:"12月24日（木）",time:"18:00〜／19:00〜（各30分程度）",loc:"びわ湖大津館 ロビー",note:"どなたでも自由に鑑賞可",url:"https://www.biwako-otsukan.jp/event.php"},
-    {t:"リフレッシュ講座「自分の時間を楽しむ会」",c:"ev-green",cat:"子育て・健康",date:"12月24日（木）",time:"10:00〜11:00",loc:"大津市子育てひろばゆめっこ",note:"就学前の子の保護者・定員10名。託児あり。要申込",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+  "2-6":[
+    {t:"♻ 資源ごみ回収日",c:"ev-jichi",cat:"自治会回覧",time:"9時までにごみ集積所へ",loc:"ごみ集積所（柳川北自治会）",note:"ゴミ集積所まで運べない場合は、8:30までに家の前に出しておいてください。役員が車で回収に回ります。【対象】雑誌・雑がみ・新聞・段ボール・アルミ缶・古布",url:"https://drive.google.com/file/d/1CpGC3o1Y9FWvOr4UaI2MciNqpGqdcV8Q/view?usp=drive_link",date:"2月6日（土）"},
+    {t:"「大津市がんについて考える日」市民フォーラム（がん防災）",c:"ev-teal",cat:"健康体操・講座",time:"13:30〜15:30",loc:"明日都浜大津4階 ふれあいプラザホール",note:"講師：押川勝太郎氏（腫瘍内科医）。先着160人、申込受付中（電子申請・電話・FAXで健康推進課 077-528-2748）",url:"https://koho-otsu.jp/202612-info-26120033/",date:"2月6日（土）"},
+    {t:"大津市科学館 ジュニア天文教室",c:"ev-green",cat:"子育て・健康",loc:"大津市科学館 実験室・天文ドーム",note:"小学4年〜中学3年生対象・無料",url:"https://otsu-event.site/events/01M55V17Q8X234GMQZC6GC26Y2",date:"2月6日（土）"}
   ],
-  "2-20":[
-    {t:"市民公開講座 認知症サポーター養成講座",c:"ev-teal",cat:"健康体操・講座",date:"1月20日（水）",time:"14:00〜15:30",loc:"滋賀市民センター",note:"定員30人。12/17 10時から電話・FAX・メールで認知症施策推進室 077-528-2741",url:"https://koho-otsu.jp/202612-info-26120032/"},
-    {t:"育ち合い広場「ゆめそだち」（第1回/全4回）",c:"ev-green",cat:"子育て・健康",date:"1月20日〜2月10日（毎週水曜・全4回）",time:"10:00〜11:30",loc:"大津市子育てひろばゆめっこ",note:"令和7年10月〜令和8年1月生まれの子と保護者・定員17組程度。申込12/10〜12/18（来館または電話077-528-2525）、多数時抽選",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+  "2-7":[
+    {t:"大津市民駅伝競走大会",c:"ev-amber",cat:"地域・まちづくり",loc:"皇子山総合運動公園陸上競技場",note:"小学生・中学男女・一般男女・学区の部。申込は1/15（金）までに郵送かメールで大津市スポーツ協会へ 077-528-2914",url:"https://koho-otsu.jp/202612-info-26120001/",date:"2月7日（日）"}
   ],
-  "2-27":[
-    {t:"ごぼう先生のいきいき椅子体操",c:"ev-teal",cat:"健康体操・講座",date:"1月27日（水）",time:"10:00〜11:00",loc:"滋賀コミュニティセンター 3階大会議室",note:"運動できる服装で。問合せ 077-526-8585",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"育ち合い広場「ゆめそだち」（第2回/全4回）",c:"ev-green",cat:"子育て・健康",date:"1月20日〜2月10日（毎週水曜・全4回）",time:"10:00〜11:30",loc:"大津市子育てひろばゆめっこ",note:"令和7年10月〜令和8年1月生まれの子と保護者・定員17組程度。申込12/10〜12/18（来館または電話077-528-2525）、多数時抽選",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"},
+  "2-8":[
+    {t:"わくわくひろば（2・3歳児）",c:"ev-yochien",cat:"志賀幼稚園",time:"9:30〜11:00",loc:"志賀幼稚園",note:"2・3歳児対象・親子通園事業。持ち物：上靴（保護者はスリッパでも可）・水筒・帽子・着替え。内容は2月号のお知らせで確認",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html",date:"2月8日（月）"}
   ],
-  "1-4":[
-    {t:"感動溢れるチャリティコンサート",c:"ev-blue",cat:"文化・観光",date:"12月4日（金）",time:"13:30〜",loc:"旧大津公会堂",note:"料金500円。問合：パフト倶楽部 080-2440-8076",url:"https://koho-otsu.jp/202612-messageboard/"}
+  "2-9":[
+    {t:"なかよしひろば（0〜2歳児）",c:"ev-yochien",cat:"志賀幼稚園",time:"10:00〜11:20",loc:"志賀幼稚園",note:"0〜2歳児対象・親子の遊び場。持ち物：上靴・水筒・タオル・帽子・着替え。内容は2月号のお知らせで確認",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html",date:"2月9日（火）"}
   ],
-  "1-17":[
-    {t:"スマイル体操 無料体験会（60歳以上限定）",c:"ev-teal",cat:"健康体操・講座",date:"12月17日（木）",time:"1部10:00〜10:45／2部11:00〜11:45",loc:"滋賀コミュニティセンター 3階大会議室",note:"定員30名。講師：岡野祐太さん（パーソナルトレーナー）。問合せ 077-526-8585",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"認知症サポーター養成講座（1/20 滋賀市民センター） 申込開始",c:"ev-teal",cat:"健康体操・講座",date:"12月17日（木）",time:"10:00〜",loc:"電話・FAX・メール",note:"定員30人。認知症施策推進室 077-528-2741",url:"https://koho-otsu.jp/202612-info-26120032/"}
+  "2-10":[
+    {t:"志賀幼稚園 入園前可否表交付及び入園説明会",c:"ev-yochien",cat:"志賀幼稚園",time:"受付13:00〜13:30",loc:"志賀幼稚園",note:"詳細はお便りで確認ください。問合：志賀幼稚園 077-522-2354",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html",date:"2月10日（水）"},
+    {t:"育ち合い広場「ゆめそだち」（第4回/全4回）",c:"ev-green",cat:"子育て・健康",date:"1月20日〜2月10日（毎週水曜・全4回）",time:"10:00〜11:30",loc:"大津市子育てひろばゆめっこ",note:"令和7年10月〜令和8年1月生まれの子と保護者・定員17組程度。申込12/10〜12/18（来館または電話077-528-2525）、多数時抽選",url:"https://www.city.otsu.lg.jp/kosodate/ss/y/e/9580.html"}
   ],
   "2-13":[
-    {t:"ごぼう先生のいきいき椅子体操",c:"ev-teal",cat:"健康体操・講座",date:"1月13日（水）",time:"10:00〜11:00",loc:"滋賀コミュニティセンター 3階大会議室",note:"運動できる服装で。問合せ 077-526-8585",url:"https://www.shiga-machikyou.jp/kouhou.html#jichi",src2:"四季のたより より"},
-    {t:"マタニティサロン",c:"ev-green",cat:"子育て・健康",date:"1月13日（水）",time:"10:30〜12:30",loc:"明日都浜大津 乳幼児健診室",note:"市内在住で妊娠16〜37週未満の妊婦。市ホームページで申込",url:"https://koho-otsu.jp/202612-info-26120030/"}
+    {t:"ブランチ手作りマルシェ（1日目/2日間）",c:"ev-coral",cat:"ブランチ大津京",date:"2月13日・14日",time:"10:00〜16:00",loc:"ブランチさんかく広場",note:"毎月第2土曜と翌日曜開催",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=2650"},
+    {t:"伊原木香奈先生の季節の寄せ植え教室（球根を使った早春の寄せ植え）",c:"ev-otsukan",cat:"びわ湖大津館",time:"①10:00〜11:30／②13:00〜14:30",loc:"びわ湖大津館 ガーデン内チャペル",note:"予約制・各回15名。①エンジョイレッスン3,000円 ②スキルアップレッスン5,000円",url:"https://www.biwako-otsukan.jp/event_detail.php?no=261",date:"2月13日（土）"},
+    {t:"おおつ市民環境塾 講座11「琵琶湖の深呼吸と地球温暖化」",c:"ev-amber",cat:"地域・まちづくり",loc:"明日都浜大津5F ふれあいプラザ大会議室",note:"無料",url:"https://otsu-event.site/events/01KYXDVWNCZ06JKJNW855J0143",date:"2月13日（土）"},
+    {t:"大津市科学館 スーパーわくわくサイエンス 第2回",c:"ev-green",cat:"子育て・健康",loc:"大津市科学館 実験室",note:"無料。実験ショーや科学工作（約1時間30分）。詳細は科学館HPで",url:"https://otsu-event.site/events/01KV4N2MN7WJB6HYQ8WQP2J7SQ",date:"2月13日（土）"}
+  ],
+  "2-14":[
+    {t:"ブランチ手作りマルシェ（2日目/2日間）",c:"ev-coral",cat:"ブランチ大津京",date:"2月13日・14日",time:"10:00〜16:00",loc:"ブランチさんかく広場",note:"毎月第2土曜と翌日曜開催",url:"https://www.branch-sc.com/otsukyo/shop/pop-eventnews.jsp?id=2650"},
+    {t:"「大津の文学」連続講座 第3回《忠度》昔ながらの山桜",c:"ev-blue",cat:"文化・観光",time:"14:00〜15:30",loc:"大津市歴史博物館",note:"講師：家塚智子氏（宇治市源氏物語ミュージアム館長）",url:"https://otsu-event.site/events/01M5NRBFMNXSGD88FC77G5SZ9Z",date:"2月14日（日）"}
+  ],
+  "2-15":[
+    {t:"わくわくひろば（2・3歳児）",c:"ev-yochien",cat:"志賀幼稚園",time:"9:30〜11:00",loc:"志賀幼稚園",note:"2・3歳児対象・親子通園事業。持ち物：上靴（保護者はスリッパでも可）・水筒・帽子・着替え。内容は2月号のお知らせで確認",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html",date:"2月15日（月）"}
+  ],
+  "2-16":[
+    {t:"なかよしひろばミニ（0〜1歳）",c:"ev-yochien",cat:"志賀幼稚園",time:"10:00〜11:20",loc:"志賀幼稚園",note:"0歳〜1歳誕生日までの子どもと保護者。持ち物：飲み物・タオル・着替え・オムツ",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html",date:"2月16日（火）"}
   ],
   "2-22":[
-    {t:"離乳食教室（4〜6ヶ月）",c:"ev-green",cat:"子育て・健康",date:"1月22日（金）",time:"10:00〜",loc:"大津市総合保健センター（明日都浜大津）",note:"12/25から市ホームページで申込",url:"https://koho-otsu.jp/202612-info-26120031/"}
+    {t:"わくわくひろば（2・3歳児）",c:"ev-yochien",cat:"志賀幼稚園",time:"9:30〜11:00",loc:"志賀幼稚園",note:"2・3歳児対象・親子通園事業。持ち物：上靴（保護者はスリッパでも可）・水筒・帽子・着替え。内容は2月号のお知らせで確認",url:"https://www.city.otsu.lg.jp/soshiki/070/yochien/2707/1387345067119.html",date:"2月22日（月）"}
+  ],
+  "2-27":[
+    {t:"大津市科学館 星空観望会【第7回】地球に近づいた火星を見よう",c:"ev-green",cat:"子育て・健康",time:"18:30〜20:00（受付18:00〜）",loc:"大津市科学館 4階視聴覚室・天文ドーム・屋上",note:"小学生以上（小学生は保護者同伴、幼児不可）定員60名・無料。申込2/3 9:00〜電子申請",url:"https://otsu-event.site/events/01M3X3KET3ZF8320XFGBRDPFRV",date:"2月27日（土）"}
   ]
 };
 
